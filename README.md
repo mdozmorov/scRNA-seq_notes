@@ -965,6 +965,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Soneson, Charlotte, and Mark D Robinson. "Bias, Robustness and Scalability in Single-Cell Differential Expression Analysis" https://doi.org/10.1038/nmeth.4612  Nature Methods, February 26, 2018. 
 </details>
 
+- [sctrial](https://github.com/TheOmarLab/sctrial) - Python package for participant-level differential analysis of longitudinal scRNA-seq data from clinical trials and translational studies. Matches the estimand to the study design: difference-in-differences for two-arm longitudinal studies, paired within-participant change for single-arm studies, two-group comparison for cross-sectional studies. Cluster-robust and wild cluster bootstrap inference, cell-type abundance testing, gene set enrichment, power analysis. Built on AnnData. [Documentation](https://www.omar-lab.com/sctrial/). <details>
+    <summary>Paper</summary>
+    Vasanthakumari, Priyanka, Itzel Valencia, Maryam R. Aghmiouni, Bryan Magana, and Mohamed Omar. "sctrial: Participant-Level Differential Analysis for Longitudinal Single-Cell Experiments" https://doi.org/10.64898/2026.04.02.716219  bioRxiv, April 6, 2026
+</details>
+
 - [waddR](https://bioconductor.org/packages/waddR/) - R package for testind distributional differences, using 2-Wasserstein distance, decomposed into change in location, shape, size, proportion of zeros (CMH test). Methods for one/multiple replicates per condition. Compared with scDD, SigEMD. Fast. In real data, detects similar genes to edgeR plus additional revealing new biology. [GitHub](https://github.com/goncalves-lab/waddR). <details>
     <summary>Paper</summary>
     Schefzik, Roman, Julian Flesch, and Angela Goncalves. "Fast Identification of Differential Distributions in Single-Cell RNA-Sequencing Data with WaddR" https://doi.org/10.1093/bioinformatics/btab226  Bioinformatics, 01 April 2021
