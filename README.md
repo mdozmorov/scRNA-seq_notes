@@ -1041,6 +1041,11 @@ See [Isoforms, Transposable elements](https://github.com/mdozmorov/RNA-seq_notes
     Yang, Chen, Xianyang Zhang, and Jun Chen. “Large Language Model Consensus Substantially Improves the Cell Type Annotation Accuracy for scRNA-Seq Data.” Communications Biology 9, no. 1 (2026): 1577. https://doi.org/10.1038/s42003-026-10420-8.
 </details>
 
+- [CyteType](https://github.com/NygenAnalytics/CyteType) - scRNA-seq cell annotation using open and closed-weights LLMs (16 total, Claude, GPT perform best). Five agents: contextualizer, annotator, reviewer, literature and clinical relevance, summarizer. Previous development - CyteOnto, a semantic similarity framework. Outperforms GPTCellType, CellTypist, SingleR. Python (AnnData compatible): https://github.com/NygenAnalytics/CyteType, R (Seurat compatible): https://github.com/NygenAnalytics/CyteTypeR. <details>
+    <summary>Paper</summary>
+    Ahuja, Gautam, Alex Antill, Yi Su, et al. “Multi-Agent AI Enables Evidence-Based Cell Annotation in Single-Cell Transcriptomics.” Preprint, bioRxiv, November 7, 2025. https://doi.org/10.1101/2025.11.06.686964.
+</details>
+
 - [SCimilarity](https://github.com/Genentech/scimilarity) - cell type annotation based on SCimilarity score. A deep learning model using one fully connected encoder (reduced dimensionality to 128) and one decoder, reusing the network three times per training triplet, heavy dropout regularization. Optimizing two objectives: a supervised triplet loss function used for embedding and an unsupervised mean squared error loss function for preserving variation across gene expression profiles. Trained on 22.7M cells from 399 10x Genomics scRNA-seq studies. Uses Cell Ontology terms, only normal cells (cancer cells and cell lines excluded). Can be used for data integration, outperforms Harmony, scVI, scArches. Query cells can be matched to the full spectrum of cells, or a tissue-specific subset. [Detailed documentation and tutorial](https://genentech.github.io/scimilarity/index.html), using the pretrained model does not require GPU. <details>
     <summary>Paper</summary>
     Heimberg, Graham, Tony Kuo, Daryle J. DePianto, et al. “A Cell Atlas Foundation Model for Scalable Search of Similar Human Cells.” Nature 638, no. 8052 (2025): 1085–94. https://doi.org/10.1038/s41586-024-08411-y.
