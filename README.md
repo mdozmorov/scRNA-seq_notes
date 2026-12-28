@@ -30,6 +30,7 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
   - [Differential abundance](#differential-abundance)
 - [Downstream analysis](#downstream-analysis)
   - [CNV](#cnv)
+  - [SNV](#snv)
   - [Splicing](#splicing)
   - [Isoforms, Transposable elements](#isoforms-transposable-elements)
 - [Annotation, subpopulation identification](#annotation-subpopulation-identification)
@@ -70,6 +71,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Zappia, Luke, and Fabian J. Theis. “Over 1000 Tools Reveal Trends in the Single-Cell RNA-Seq Analysis Landscape.” Genome Biology 22, no. 1 (2021): 301. https://doi.org/10.1186/s13059-021-02519-4.
 
     Zappia, Luke, Belinda Phipson, and Alicia Oshlack. “Exploring the Single-Cell RNA-Seq Analysis Landscape with the scRNA-tools Database.” PLOS Computational Biology 14, no. 6 (2018): e1006245. https://doi.org/10.1371/journal.pcbi.1006245.
+</details>
+
+- Review of single-cell omics status, tools, and challenges. scRNA-seq-specific: sparsity/imputation, differential expression, cell mapping, trajectory inference, spatial transcriptomics analysis. scDNA-seq-specific: quality and scalability, errors and missing data. Phylogenomics-specific: scalability to many cells, integrative analysis, inference of tumor heterogeneity. Overall challenges: integration of single-cell data across all variables, validation and benchmarking. <details>
+    <summary>Paper</summary>
+    Lähnemann, David, Johannes Köster, Ewa Szczurek, et al. “Eleven Grand Challenges in Single-Cell Data Science.” Genome Biology 21, no. 1 (2020): 31. https://doi.org/10.1186/s13059-020-1926-6.
 </details>
 
 - [R_packages_for_scRNA-seq.pdf](R_packages_for_scRNA-seq.pdf) - Bioconductor software packages for single-cell analysis. <details>
@@ -113,6 +119,36 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Amezquita, Robert A., Aaron T. L. Lun, Etienne Becht, et al. “Orchestrating Single-Cell Analysis with Bioconductor.” Nature Methods 17, no. 2 (2020): 137–45. https://doi.org/10.1038/s41592-019-0654-x.
 </details>
 
+- Review of scRNA-seq technologies and computational analysis. Single-cell isolation techniques (micromanipulation, FACS, microfluidics, microdroplets), library preparation methods. Only 10-20% of transcripts get reverse-transcribed. UMIs, RPKM/FPKM, TPM, TMM, DESeq normalization, batch and cell cycle effects, dimensionality reduction, cell type identification, clustering, network inference, trajectory inference. Figures for teaching. <details>
+    <summary>Paper</summary>
+    Hwang, Byungjin, Ji Hyun Lee, and Duhee Bang. “Single-Cell RNA Sequencing Technologies and Bioinformatics Pipelines.” Experimental & Molecular Medicine 50, no. 8 (2018): 1–14. https://doi.org/10.1038/s12276-018-0071-8.
+</details>
+
+- Concise review of computational analysis of scRNA-seq data, emphasis on recent developments. Steps of a generic pipeline: molecule counting (UMIs, spike-ins, [dropEst](#dropest), [Census](#census)), cell quality control, normalization (scran, [SCnorm](#scnorm)), building similarity matrix (feature selection, imputation with [MAGIC](#magic) and [SIMLR](#simlr), zero-inflated models), clustering (including rare cell types, RaceID, GiniClust), ordering cells (pseudotime, diffusion maps, branch points). Challenges: technical variability, sparsity, scalability. <details>
+    <summary>Paper</summary>
+    Camara, Pablo G. “Methods and Challenges in the Analysis of Single-Cell RNA-Sequencing Data.” Current Opinion in Systems Biology 7 (2018): 47–53. https://doi.org/10.1016/j.coisb.2017.12.007.
+</details>
+
+- Review of biological questions, analyses, and tools for scRNA-seq analysis. Introduction into technologies. Clustering, pseudotime inference, branching inference, gene-level analysis (batch removal, highly variable genes, differential expression). <details>
+    <summary>Paper</summary>
+    Rostom, Raghd, Valentine Svensson, Sarah A. Teichmann, and Gozde Kar. “Computational Approaches for Interpreting scRNA-Seq Data.” FEBS Letters 591, no. 15 (2017): 2213–25. https://doi.org/10.1002/1873-3468.12684.
+</details>
+
+- [Bioconductor workflow](https://github.com/fperraudeau/singlecellworkflow) for scRNA-seq post-processing analysis in R, using SummarizedExperiment object. Four main tasks: (1) dimensionality reduction accounting for zero inflation and overdispersion and adjusting for gene- and cell-level covariates ([ZINB-WaVE](#zinb-wave)); (2) cell clustering using resampling-based sequential ensemble clustering ([clusterExperiment](#clusterexperiment)); (3) inference of cell lineages and pseudotimes (slingshot); (4) differential expression analysis along lineages (generalized additive model). scone for QC. <details>
+    <summary>Paper</summary>
+    Perraudeau, Fanny, Davide Risso, Kelly Street, Elizabeth Purdom, and Sandrine Dudoit. “Bioconductor Workflow for Single-Cell RNA Sequencing: Normalization, Dimensionality Reduction, Clustering, and Lineage Inference.” F1000Research 6 (2017): 1158. https://doi.org/10.12688/f1000research.12122.1.
+</details>
+
+- Review of computational methods for design and analysis of scRNA-seq experiments, their advantages and disadvantages. Experimental design, quality control, expression estimation, normalization (with and without spike-ins/UMIs), nuisance variation adjustment, identification of highly variable genes, sub-population identification, differential expression/distribution ([MAST](#mast), [SCDE](#scde), [scDD](#scdd)), pseudotemporal ordering, network inference. Table 1 - categorized tools with descriptions and requirements. Open challenges: abundance of zeros, increased variability, complex expression distributions, definition of distance between cells. <details>
+    <summary>Paper</summary>
+    Bacher, Rhonda, and Christina Kendziorski. “Design and Computational Analysis of Single-Cell RNA-Sequencing Experiments.” Genome Biology 17, no. 1 (2016): 63. https://doi.org/10.1186/s13059-016-0927-y.
+</details>
+
+- Review of scRNA-seq bioinformatics tools and computational challenges. Workflow: quality control, alignment, quantification, gene filtering, confounder removal, normalization, DE, subpopulation detection (dimensionality reduction, clustering, graph-based methods), microevolution (pseudotime ordering). Each section describes individual tools. Table 1 - tools by category with links; Table 2 - datasets used to test subpopulation and module detection methods, with accession numbers. <details>
+    <summary>Paper</summary>
+    Poirion, Olivier B., Xun Zhu, Travers Ching, and Lana Garmire. “Single-Cell Transcriptomics Bioinformatics and Computational Challenges.” Frontiers in Genetics 7 (2016): 163. https://doi.org/10.3389/fgene.2016.00163.
+</details>
+
 - [Single-cell best practices](https://www.sc-best-practices.org/) - scRNA-seq analysis with Python/scanpy. From preprocessing to trajectory inference, network analysis, immune receptor profiling, and more. [GitHub](https://github.com/theislab/single-cell-best-practices) with Jupyter notebooks/code.
 
 - [ANALYSIS OF SINGLE CELL RNA-SEQ DATA](https://broadinstitute.github.io/2019_scWorkshop/index.html) course by Orr Ashenberg, Dana Silverbush, Kirk Gosik
@@ -135,7 +171,7 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 
 ## Preprocessing pipelines
 
-- Assessment of 9 preprocessing pipelines (Cell Ranger, Optimus, salmon [alevin](#alevin), [kallisto bustools](#kallistobus), dropSeqPipe, [scPipe](#scpipe), [zUMIs](#zumis), celseq2 and scruff) on 10X and CEL-Seq2 datasets ([scmixology](https://github.com/LuyiTian/sc_mixology) and others, 9 datasets total). All pipelines coupled with performant post-processing (normalization, filtering, etc.) produce comparable data quality in terms of clustering/agreement with known cell types. Low-expressed genes are discordant. Details and specific results of each pipeline. [GitHub with pre-/postprocessing scripts](https://github.com/YOU-k/preprocess) <details>
+- Assessment of 9 preprocessing pipelines (Cell Ranger, Optimus, salmon [alevin](#alevin), [kallisto bustools](#kallistobus), dropSeqPipe, [scPipe](#scpipe), [zUMIs](#zumis), celseq2 and [scruff](#scruff)) on 10X and CEL-Seq2 datasets ([scmixology](https://github.com/LuyiTian/sc_mixology) and others, 9 datasets total). All pipelines coupled with performant post-processing (normalization, filtering, etc.) produce comparable data quality in terms of clustering/agreement with known cell types. Low-expressed genes are discordant. Details and specific results of each pipeline. [GitHub with pre-/postprocessing scripts](https://github.com/YOU-k/preprocess) <details>
     <summary>Paper</summary>
     You, Yue, Luyi Tian, Shian Su, et al. “Benchmarking UMI-Based Single-Cell RNA-Seq Preprocessing Workflows.” Genome Biology 22, no. 1 (2021): 339. https://doi.org/10.1186/s13059-021-02552-3.
 </details>
@@ -143,6 +179,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - [Single cell current best practices tutorial, GitHub](https://github.com/theislab/single-cell-tutorial). QC (count depth, number of genes, % mitochondrial), normalization (global, downsampling, nonlinear), data correction (batch, denoising, imputation), feature selection, dimensionality reduction (PCA, diffusion maps, tSNE, [UMAP](#umap)), visualization, clustering (k-means, graph/community detection), annotation, trajectory inference ([PAGA](#paga), [Monocle](#monocle)), differential analysis (DESeq2, EdgeR, [MAST](#mast)), gene regulatory networks. Description of the bigger picture at each step, latest tools, their brief description, references. R-based [Scater](#scater) as the full pipeline for QC and preprocessing, [Seurat](#seurat) for downstream analysis, [scanpy](#scanpy) Python pipeline. Links and refs to other tutorials. <details>
     <summary>Paper</summary>
     Luecken, Malte D., and Fabian J. Theis. “Current Best Practices in Single-Cell RNA-Seq Analysis: A Tutorial.” Molecular Systems Biology 15, no. 6 (2019): e8746. https://doi.org/10.15252/msb.20188746.
+</details>
+
+- <a name="rems">[REMS](https://snumrc.snu.ac.kr/gmi/en/community/gallery?md=v&bbsidx=121)</a> pipeline (Realignment- and Expression-based Multispecies deconvolution for Single cell) - expression-based species deconvolution of multi-species scRNA-seq data. The effect of misalignment errors and exonic multi-mapping events using the combined reference. Misalignment is about 0.4-1.4%. 30-65% of reads of HNRNPA3 were lost in human cells, and nearly all reads (99.8%) of Erf1 were lost in mouse cells. Genes related to RNA binding and human leukocyte antigen genes had high rates of misalignment errors. Mouse ambient RNA may be introduced to human droplets and misaligned. Partial cross-species doublets are harder to detect. <details>
+    <summary>Paper</summary>
+    Choi, Jaeyong, Woochan Lee, Jung-Ki Yoon, et al. “Expression-Based Species Deconvolution and Realignment Removes Misalignment Error in Multispecies Single-Cell Data.” BMC Bioinformatics 23, no. 1 (2022): 157. https://doi.org/10.1186/s12859-022-04676-0.
 </details>
 
 - <a name="kallistobus">[kallistobus](https://www.kallistobus.tools/)</a> - fast pipeline for scRNA-seq processing. New BUS (Barcode, UMI, Set) format for storing and manipulating pseudoalignment results. Includes RNA velocity analysis. Python-based <details>
@@ -160,9 +201,9 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Srivastava, Avi, Laraib Malik, Tom Smith, Ian Sudbery, and Rob Patro. “Alevin Efficiently Estimates Accurate Gene Abundances from dscRNA-Seq Data.” Genome Biology 20, no. 1 (2019): 65. https://doi.org/10.1186/s13059-019-1670-y.
 </details>
 
-- <a name="pyminer">[PyMINEr](https://www.sciencescott.com/pyminer)</a> - Python-based scRNA-seq processing pipeline. Cell type identification, detection of cell type-enriched genes, pathway analysis, co-expression networks and graph theory approaches to interpreting gene expression. Notes on methods: modified K++ clustering, automatic detection of the number of cell types, co-expression and PPI networks. Input: .txt or .hdf5 files. Detailed analysis of several pancreatic datasets <details>
+- <a name="scruff">[scruff](https://bioconductor.org/packages/scruff/)</a> - R package for preprocessing, alignment, QC, visualization of CEL-seq, CEL-seq2, SORT-seq data (scRNA-seq with UMIs), supports 10X Genomics BAM files. SingleCellExperiment object, Rsubread for alignment, demultiplexing, UMI counting functions. [GitHub](https://github.com/campbio/scruff). <details>
     <summary>Paper</summary>
-    Tyler, Scott R., Pavana G. Rotti, Xingshen Sun, et al. “PyMINEr Finds Gene and Autocrine-Paracrine Networks from Human Islet scRNA-Seq.” Cell Reports 26, no. 7 (2019): 1951-1964.e8. https://doi.org/10.1016/j.celrep.2019.01.063.
+    Wang, Zhe, Junming Hu, W. Evan Johnson, and Joshua D. Campbell. “scruff: An R/Bioconductor Package for Preprocessing Single-Cell RNA-Sequencing Data.” BMC Bioinformatics 20, no. 1 (2019): 222. https://doi.org/10.1186/s12859-019-2797-2.
 </details>
 
 - <a name="dropest">[dropEst](https://github.com/hms-dbmi/dropEst)</a> - pipeline for pre-processing, mapping, QCing, filtering, and quantifying droplet-based scRNA-seq datasets. Input - FASTQ or BAM, output - an R-readable molecular count matrix. Written in C++ <details>
@@ -200,6 +241,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Ji, Zhicheng, Weiqiang Zhou, and Hongkai Ji. “Single-Cell Regulome Data Analysis by SCRAT.” Edited by Inanc Birol. Bioinformatics 33, no. 18 (September 15, 2017): 2930–32. https://doi.org/10.1093/bioinformatics/btx315.
 </details>
 
+- <a name="pyminer">[PyMINEr](https://www.sciencescott.com/pyminer)</a> - Python-based scRNA-seq processing pipeline. Cell type identification, detection of cell type-enriched genes, pathway analysis, co-expression networks and graph theory approaches to interpreting gene expression. Notes on methods: modified K++ clustering, automatic detection of the number of cell types, co-expression and PPI networks. Input: .txt or .hdf5 files. Detailed analysis of several pancreatic datasets <details>
+    <summary>Paper</summary>
+    Tyler, Scott R., Pavana G. Rotti, Xingshen Sun, et al. “PyMINEr Finds Gene and Autocrine-Paracrine Networks from Human Islet scRNA-Seq.” Cell Reports 26, no. 7 (2019): 1951-1964.e8. https://doi.org/10.1016/j.celrep.2019.01.063.
+</details>
+
 - [RAPIDS & Scanpy Single-Cell RNA-seq Workflow](https://github.com/clara-parabricks/rapids-single-cell-examples/blob/master/notebooks/hlca_lung_gpu_analysis.ipynb) - real-time analysis of scRNA-seq data on GPU. [Tweet](https://twitter.com/johnny_israeli/status/1265762506993135618?s=20)
 
 - <a name="ramdaq">[ramdaq](https://github.com/rikenbit/ramdaq)</a> - pipeline to analyze data from full-length single-cell RNA sequencing (scRNA-seq) methods. [Documentation](https://github.com/rikenbit/ramdaq/tree/master/docs)
@@ -207,6 +253,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - STAR alignment parameters: `–outFilterType BySJout, –outFilterMultimapNmax 100, –limitOutSJcollapsed 2000000 –alignSJDBoverhangMin 8, –outFilterMismatchNoverLmax 0.04, –alignIntronMin 20, –alignIntronMax 1000000, –readFilesIn fastqrecords, –outSAMprimaryFlag AllBestScore, –outSAMtype BAM Unsorted`. From Azizi et al., “Single-Cell Map of Diverse Immune Phenotypes in the Breast Tumor Microenvironment.”
 
 ### Format conversion
+
+- <a name="beachmat">[beachmat](https://bioconductor.org/packages/beachmat)</a> - Bioconductor C++ API for representation-agnostic access to R matrices (ordinary, sparse, HDF5-backed), letting packages run the same C++ code on large scRNA-seq data. Memory/speed trade-off: ordinary matrices are fastest, HDF5-backed are slowest but use the least memory. Evaluated on simulated data and mouse brain scRNA-seq; used in [scater](#scater) and scran to analyze the 10x 1.3 million brain cell dataset. [Benchmarking code](https://github.com/LTLA/MatrixEval2017). <details>
+    <summary>Paper</summary>
+    Lun, Aaron T. L., Hervé Pagès, and Mike L. Smith. “beachmat: A Bioconductor C++ API for Accessing High-Throughput Biological Data from a Variety of R Matrix Types.” PLOS Computational Biology 14, no. 5 (2018): e1006135. https://doi.org/10.1371/journal.pcbi.1006135.
+</details>
 
 - <a name="sceasy">[sceasy](https://github.com/cellgeni/sceasy)</a> - R package to convert different single-cell data formats to each other, supports [Seurat](#seurat), SingleCellExperiment, AnnData, Loom
 
@@ -266,6 +317,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Weinreb, Caleb, Samuel Wolock, and Allon M. Klein. “SPRING: A Kinetic Interface for Visualizing High Dimensional Single-Cell Expression Data.” Bioinformatics 34, no. 7 (2018): 1246–48. https://doi.org/10.1093/bioinformatics/btx792.
 </details>
 
+- <a name="fastgenomics">[FASTGenomics](https://fastgenomics.org)</a> - web platform for scRNA-seq analysis, cloud or local installation (Docker), with an app store for community algorithms and customizable workflows. Input: count tables and metadata. Quality control, subtype discovery (neural network-based t-SNE, clustering) and pseudotime workflows, differential expression, functional annotation, reproducibility summary. Hosts public datasets. Compared with ASAP, [Granatum](#granatum), SeqGeq. Free upon registration, co-developed by Comma Soft AG (commercial). [Apps](https://github.com/fastgenomics). <details>
+    <summary>Paper</summary>
+    Scholz, Claus J., Paweł Biernat, Matthias Becker, et al. “FASTGenomics: An Analytical Ecosystem for Single-Cell RNA Sequencing Data.” Preprint, bioRxiv, March 15, 2018. https://doi.org/10.1101/272476.
+</details>
+
 - <a name="granatum">[Granatum](http://garmiregroup.org/granatum/app)</a> - web-based scRNA-seq analysis. List of modules, including plate merging and batch-effect removal, outlier-sample removal, gene-expression normalization, imputation, gene filtering, cell clustering, differential gene expression analysis, pathway/ontology enrichment analysis, protein network interaction visualization, and pseudo-time cell series reconstruction. [Twitter](https://twitter.com/GarmireGroup/status/1185269818015940609). <details>
     <summary>Paper</summary>
     Zhu, Xun, Thomas K. Wolfgruber, Austin Tasato, Cédric Arisdakessian, David G. Garmire, and Lana X. Garmire. “Granatum: A Graphical Single-Cell RNA-Seq Analysis Pipeline for Genomics Scientists.” Genome Medicine 9, no. 1 (2017): 108. https://doi.org/10.1186/s13073-017-0492-3.
@@ -277,7 +333,7 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 
 ## Quality control
 
-- <a name="qclus">[QClus](https://github.com/linnalab/qclus)</a> - snRNA-seq quality filtering after CellRanger default filtering. Uses cell-type-specific marker gene expression (nucleus localized markers, non-cardiomyocyte (CM) markers, cytoplasm/nucleus-localized CM markers) and other metrics (splicing, negative correlation with contamination, mitochondrial fraction, positive correlation) to cluster nuclei (k-means, 4 clusters) and filter empty and highly contaminated droplets. Tested on cardiomyocytes that have specific properties making QC challenging. Doublet removal with [Scrublet](#scrublet). Outperforms several alternative methods (DIEM, DecontX, EmptyNN, SampleQC, [DropletQC](#dropletqc), [CellBender](#cellbender)) across six datasets. Tested on brain dataset. Flexible to include dataset-relevant metrics. Python, Conda, Jupyter notebook. <details>
+- <a name="qclus">[QClus](https://github.com/linnalab/qclus)</a> - snRNA-seq quality filtering after CellRanger default filtering. Uses cell-type-specific marker gene expression (nucleus localized markers, non-cardiomyocyte (CM) markers, cytoplasm/nucleus-localized CM markers) and other metrics (splicing, negative correlation with contamination, mitochondrial fraction, positive correlation) to cluster nuclei (k-means, 4 clusters) and filter empty and highly contaminated droplets. Tested on cardiomyocytes that have specific properties making QC challenging. Doublet removal with [Scrublet](#scrublet). Outperforms several alternative methods (DIEM, [DecontX](#decontx), EmptyNN, SampleQC, [DropletQC](#dropletqc), [CellBender](#cellbender)) across six datasets. Tested on brain dataset. Flexible to include dataset-relevant metrics. Python, Conda, Jupyter notebook. <details>
     <summary>Paper</summary>
     Schmauch, Eloi, Johannes Ojanen, Kyriakitsa Galani, et al. “QClus: A Droplet Filtering Algorithm for Enhanced snRNA-Seq Data Quality in Challenging Samples.” Nucleic Acids Research 53, no. 1 (2025): gkae1145. https://doi.org/10.1093/nar/gkae1145.
 </details>
@@ -311,9 +367,54 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 
 ## Ambient, Doublet, multiplet detection
 
-- Benchmarking of 9 doublet detection methods (doubletCells, [Scrublet](#scrublet), cxds, bcds, hybrid, [Solo](#solo), DoubletDetection, [DoubletFinder](#doubletfinder), DoubletDecon). 16 experimental datasets (described in Methods) and 112 synthetic datasets ([scDesign](#scdesign), [splatter](#splatter), 2-40% doublets) with known doublets, evaluated on AUROC/AUPRC (doublet scores), the effect on differential analysis (improved recall), variable gene identification (DoubletFinder and Scrublet improve Jaccard overlap), clustering (DoubletDetection and DoubletFinder), pseudotime (Scrublet, DoubletDetection, and DoubletFinder). Two baseline methods - library size and ngenes as doublet scores. Brief description of methods, also evaluated on usability (quality, convenience, publication, documentation & support). Open questions - how to estimate doublet rate, homotypic doublets, ambient mRNA, how to improve detection, how to ensemble methods. DoubletFinder is best, Solo second. <details>
+- Benchmarking of 9 doublet detection methods (doubletCells, [Scrublet](#scrublet), cxds, bcds, hybrid, [Solo](#solo), DoubletDetection, [DoubletFinder](#doubletfinder), [DoubletDecon](#doubletdecon)). 16 experimental datasets (described in Methods) and 112 synthetic datasets ([scDesign](#scdesign), [splatter](#splatter), 2-40% doublets) with known doublets, evaluated on AUROC/AUPRC (doublet scores), the effect on differential analysis (improved recall), variable gene identification (DoubletFinder and Scrublet improve Jaccard overlap), clustering (DoubletDetection and DoubletFinder), pseudotime (Scrublet, DoubletDetection, and DoubletFinder). Two baseline methods - library size and ngenes as doublet scores. Brief description of methods, also evaluated on usability (quality, convenience, publication, documentation & support). Open questions - how to estimate doublet rate, homotypic doublets, ambient mRNA, how to improve detection, how to ensemble methods. DoubletFinder is best, Solo second. <details>
     <summary>Paper</summary>
     Xi, Nan Miles, and Jingyi Jessica Li. “Benchmarking Computational Doublet-Detection Methods for Single-Cell RNA Sequencing Data.” Cell Systems 12, no. 2 (2021): 176-194.e6. https://doi.org/10.1016/j.cels.2020.11.008.
+</details>
+
+- Comparing four barcode designs for pooled scRNA-seq experiments (compound, reference, chain, confounded). The percentage of cells lost is linearly related to the number of hashtags - more hashtags = more cells lost. Entropy ([CellMixS](https://bioconductor.org/packages/CellMixS)) as a measure of batch correction and an indicator of overcorrection. [GitHub](https://github.com/NevilLab/Hashbatch). <details>
+    <summary>Paper</summary>
+    Chatterjee, Budha, Katrina Gorga, Carly Blair, et al. “Moderated Designs Can Balance Between Batch-Effect Mitigation and Cell Loss Due to Hashtag-Assisted Pooling in Single-Cell Experiments.” Genome Research 36, no. 10 (2026): 2027–36. https://doi.org/10.1101/gr.281624.125.
+</details>
+
+- Doublet detection is affected by ambient RNA removal, doublet detection should be done first. Tested three ambient RNA removal methods ([decontX](#decontx), [soupX](#soupx), [CellBender](#cellbender)) and six doublet detection methods (scDblFinder, scds, bcds, cxds, [scrublet](#scrublet), DoubletDetection). [GitHub](https://github.com/Oshlack/doublet-ambient-paper). <details>
+    <summary>Paper</summary>
+    Meier, Michelle, George Howitt, Calandra V. Grima, et al. “Order Matters: Ambient RNA Correction Confounds Doublet Detection in Single-Cell RNA Sequencing.” Preprint, bioRxiv, October 17, 2026. https://doi.org/10.64898/2026.10.13.758369.
+</details>
+
+- Benchmarking of 7 tools for ambient RNA removal on simulated ([scDesign3](#scdesign3)) datasets ([DecontX](#decontx), [SoupX](#soupx), [scAR](#scar), [CellBender](#cellbender), FastCAR, scCDC, CellClear). DecontX provides the most accurate contamination-level estimation. scAR is the most robust across conditions but tends to overestimate contamination, whereas CellClear performs best for resolving closely related cell subtypes. Improves DEG analysis. [GitHub](https://github.com/nieyage/Benchmarking_Ambient_RNA). <details>
+    <summary>Paper</summary>
+    Nie, Yage, Chao Zhang, Jing Tan, et al. “Systematic Benchmarking of Ambient RNA Decontamination Tools to Advance Precision in Single-Cell Transcriptomic Analysis.” Nature Communications 17, no. 1 (2026): 10604. https://doi.org/10.1038/s41467-026-77458-4.
+</details>
+
+- Benchmarking of 7 ambient RNA removal tools ([CellBender](#cellbender), [scAR](#scar), CellClear, scCDC, FastCAR, [SoupX](#soupx), [DecontX](#decontx)) on simulated, species mixing, genotype mixing experiments. Filtered vs. unfiltered matrix considerations. CellBender, DecontX (using full matrix) and SoupX (filtered matrix) perform well. [GitHub](https://github.com/madsen-lab/AmbientRemovalBenchmark). <details>
+    <summary>Paper</summary>
+    Cargnelli, Cecilie Bøgh, Jakob Vennike Nielsen, and Jesper Grud Skat Madsen. “Benchmarking Computational Decontamination of Ambient RNA.” Frontiers in Bioinformatics 6 (2026): 1844838. https://doi.org/10.3389/fbinf.2026.1844838.
+</details>
+
+- Review of single-cell sample multiplexing methods and computational demultiplexing. Sample preparation (preservation, [tissue dissociation](http://www.worthingtonbiochem.com/tissuedissociation/default.html), cell enrichment). Hashtag oligo (antibody-, lipid-, chemistry-based), combinatorial indexing, genetic engineering, genetic variation, and hybrid strategies. Demultiplexing tools for hashtag and genotype data. CLR normalization with clustering-based assignment is robust for noisy hashtag data. For genetic demultiplexing, Demuxalot performs best, Vireo and [Souporcell](#souporcell) are strong, scSplit underperforms. Applications and a practical method selection guide (Figure 6, Table 5). <details>
+    <summary>Paper</summary>
+    Gao, Yufei, Weiwei Yin, Wei Hu, and Wei Chen. “Methodologies for Sample Multiplexing and Computational Deconvolution in Single-Cell Sequencing.” Advanced Science 13, no. 3 (2026): e13396. https://doi.org/10.1002/advs.202513396.
+</details>
+
+- <a name="demuxbench">[demux_bench](https://github.com/michaelplynch/demux)</a> - workflow to benchmark genetic demultiplexing methods, implemented in Nextflow and containerized with Apptainer. Simulated data. Input - BAM, barcodes, reference genome, common variants database. <details>
+    <summary>Paper</summary>
+    Lynch, Michael P., Laurent Gatto, and Aedin C. Culhane. “Enabling Reproducible and Reusable Genetic Demultiplexing Benchmarking with Nextflow and Apptainer.” Preprint, bioRxiv, August 7, 2025. https://doi.org/10.1101/2025.08.06.668897.
+</details>
+
+- Benchmarking of demultiplexing methods (Vireo, [Souporcell](#souporcell), Freemuxlet, scSplit) and variant calling tools (BCFtools, cellSNP, FreeBayes) for snRNA-seq data. Tested on simulated data with 0-30% of doublets. Vireo, combined with FreeBayes, and others performed best, scSplit the worst. [GitHub](https://github.com/Rodericklab/Benchmarking-dmx-snRNAseq). <details>
+    <summary>Paper</summary>
+    Fu, Yile, Mohamad Youness, Alessia Virzì, et al. “Benchmarking of Computational Demultiplexing Methods for Single-Nucleus RNA Sequencing Data.” Briefings in Bioinformatics 26, no. 4 (2025): bbaf371. https://doi.org/10.1093/bib/bbaf371.
+</details>
+
+- Review of computational methods for mitigating ambient RNA contamination and doublets in droplet-based scRNA-seq, with a focus on cancer research. Ambient RNA removal: [SoupX](#soupx) (empty droplet-based background profile), [DecontX](#decontx) (Bayesian mixture model, EM, cell clusters), [CellBender](#cellbender) (deep generative model, GPU recommended), [scAR](#scar) (variational autoencoder). Doublet detection: [Scrublet](#scrublet), [DoubletFinder](#doubletfinder) (artificial doublet simulation, nearest neighbors). Strengths and limitations of each, Table 1 - comparison of tools with links. Applications: tumor microenvironment, heterogeneity, biomarkers, precision oncology. <details>
+    <summary>Paper</summary>
+    Saddala, Madhu Sudhana, Midhuna Sree Chittineni, Niharitha Hariharan, Anijah L. Rias, and Ganji Purnachandra Nagaraju. “Mitigating Ambient RNA and Doublets Effects on Single Cell Transcriptomics Analysis in Cancer Research.” Cancer Letters 620 (2025): 217693. https://doi.org/10.1016/j.canlet.2025.217693.
+</details>
+
+- <a name="imagedoubler">[ImageDoubler](https://github.com/GuanLab/ImageDoubler)</a> - image analysis-based doublet detection method for the Fluidigm C1 single-cell sequencing image data (U-shaped tubes cropped using the OpenCV Python library). Faster-RCNN network architecture (ResNet 50 pretrained on the PASCAL VOC 2012 dataset, a Region Proposal Network to generate the regions that may contain cells, a Region of interest pooling layer to align the proposed regions, and a classifier), trained on manually labeled image data at high (6.3x) and low (2.52x) resolution. Four-component loss function. Data augmentation using image resizing and random horizontal flipping. Two cross-validation strategies - leave-one-out and cross-resolution. Validated through matched scRNA-seq data, doublet blocks showed higher gene read counts and greater numbers of genes. Benchmarked against DoubletDetection, [Scrublet](#scrublet), [Solo](#solo), SoCube, [DoubletFinder](#doubletfinder), scDblFinder, scds. Also improves the detection of empty droplets. <details>
+    <summary>Paper</summary>
+    Deng, Kaiwen, Xinya Xu, Manqi Zhou, et al. “ImageDoubler: Image-Based Doublet Identification in Single-Cell Sequencing.” Nature Communications 16, no. 1 (2025): 21. https://doi.org/10.1038/s41467-024-55434-0.
 </details>
 
 - <a name="composite">[COMPOSITE](https://github.com/CHPGenetics/COMPOSITE)</a> - COMpound POiSson multIplet deTEction, a compound Poisson model-based framework for multiplet detection in single-cell multiomics data. Considers doublets and triplets. Utilizes stable features since their values are more closely related to multiplet status compared to highly variable features (method from [scMerge](#scmerge), 300 features for RNA and ATAC modalities, top 10% for ADT). Trimodal DOGMA-seq (scRNA-seq, antibody-derived tags (ADT), scATAC-seq) experiments with cell hashing data as ground truth (17 datasets), simulated data. scATAC-seq represented by gene activity inferred by Signac. For scRNA-seq and scATAC-seq, the contribution of a single cell to each stable feature follows a Gamma distribution (Gaussian for ADT). Multiplet predictions as distribution mixtures estimated with goodness of fit for individual modalities. Weights based on goodness of fit, overall inference as weighted sum. Predictions from the ATAC modality lack sensitivity and downweighted. Comparable performance with other methods (scDblFinder, [DoubletFinder](#doubletfinder), DoubletDetection, scds, [Scrublet](#scrublet), and, for scATAC-seq, scDblFinder and AMULET). Python, [web app](https://shiny.crc.pitt.edu/shinyproj_composite/). <details>
@@ -321,14 +422,39 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Hu, Haoran, Xinjun Wang, Site Feng, et al. “A Unified Model-Based Framework for Doublet or Multiplet Detection in Single-Cell Multiomics Data.” Nature Communications 15, no. 1 (2024): 5562. https://doi.org/10.1038/s41467-024-49448-x.
 </details>
 
-- <a name="cellbender">[CellBender](https://github.com/broadinstitute/CellBender)</a> - deep generative model for inferring cell-free and cell-containing droplets, learning the background noise profile and retrieving uncontaminated counts. Starts from the raw counts (unfiltered matrix), unsupervised, works with various data modalities (mRNA, protein), technologies (whole-cell, single-nuclei, CITE-seq), multi-species. Supports CellRanger, DropSeq, AnnData, and Loom formats. Implemented using the Pyro probabilistic programming framework for Bayesian inference (built on PyTorch, requires GPU), a variational autoencoder. Matrix is a sum of two non-negative contributions, the true biological counts (negative binomial) and the background noise counts (Poisson). The noise rate is estimated from ambient molecules and barcode-swapped molecules. The low-dimensional latent space of cell states acts as a prior to derive the posterior matrix of noise counts, subtracted from observed counts. Parameter - a tunable nFPR parameter for controlling the tradeoff between denoising sensitivity and specificity. Requirement - examples of "empty" droplets or wells to learn "ambient" of cell-free feature profile. Output - corrected count matrix, posterior probability that a droplet contains a cell. Compared with CellRanger3, [EmptyDrops](#dropletutils), dropkick. Compared with DecontX, much higher sensitivity, DecontX removes more than twice as much signal. Improves the specificity of gene expression. Examples on 10x [pbmc8k dataset](https://www.10xgenomics.com/resources/datasets/8-k-pbm-cs-from-a-healthy-donor-2-standard-2-1-0), [hgmm12k](https://www.10xgenomics.com/datasets/12-k-1-1-mixture-of-fresh-frozen-human-hek-293-t-and-mouse-nih-3-t-3-cells-2-standard-2-1-0) human-mouse dataset, [heart600k](https://singlecell.broadinstitute.org/single_cell/study/SCP1303/single-nuclei-profiling-of-human-dilated-and-hypertrophic-cardiomyopathy) snRNA-seq dataset, pbmc5k, rat6k, near ideal performance on simulated datasets. Python, Jupyter, Docker. [Documentation](https://cellbender.readthedocs.io/en/latest/index.html). <details>
+- <a name="demuxafy">[Demuxafy](https://demultiplexing-doublet-detecting-docs.readthedocs.io/en/latest/index.html)</a> - integrates multiple single-cell demultiplexing and doublet detection methods, finds the best combination of methods. 1.4M PBMC dataset, 94K fibroblasts. Seven genetic-based (Demuxalot, [Demuxlet](#demuxlet), Dropulation, Freemuxlet, ScSplit, [Souporcell](#souporcell), and Vireo) and seven transcription-based ([DoubletDecon](#doubletdecon), DoubletDetection, [DoubletFinder](#doubletfinder), ScDblFinder, Scds, [Scrublet](#scrublet), and [Solo](#solo)) doublet detection methods. Recommendations of best methods depending on whether a sample is multiplexed, reference genotypes are available, how many donors were multiplexed, or, if not multiplexed, how many droplets were captured. Demuxalot consistently performs well on heterogenic doublets. Ribosomal, mitochondrial percentages are similar. Outperforms [Chord](#chord). Demuxalot (refined) and Dropulation are the best combination. <details>
+    <summary>Paper</summary>
+    Neavin, Drew, Anne Senabouth, Himanshi Arora, et al. “Demuxafy: Improvement in Droplet Assignment by Integrating Multiple Single-Cell Demultiplexing and Doublet Detection Methods.” Genome Biology 25, no. 1 (2024): 94. https://doi.org/10.1186/s13059-024-03224-8.
+</details>
+
+- <a name="cellbender">[CellBender](https://github.com/broadinstitute/CellBender)</a> - deep generative model for inferring cell-free and cell-containing droplets, learning the background noise profile and retrieving uncontaminated counts. Starts from the raw counts (unfiltered matrix), unsupervised, works with various data modalities (mRNA, protein), technologies (whole-cell, single-nuclei, CITE-seq), multi-species. Supports CellRanger, DropSeq, AnnData, and Loom formats. Implemented using the Pyro probabilistic programming framework for Bayesian inference (built on PyTorch, requires GPU), a variational autoencoder. Matrix is a sum of two non-negative contributions, the true biological counts (negative binomial) and the background noise counts (Poisson). The noise rate is estimated from ambient molecules and barcode-swapped molecules. The low-dimensional latent space of cell states acts as a prior to derive the posterior matrix of noise counts, subtracted from observed counts. Parameter - a tunable nFPR parameter for controlling the tradeoff between denoising sensitivity and specificity. Requirement - examples of "empty" droplets or wells to learn "ambient" of cell-free feature profile. Output - corrected count matrix, posterior probability that a droplet contains a cell. Compared with CellRanger3, [EmptyDrops](#dropletutils), dropkick. Compared with [DecontX](#decontx), much higher sensitivity, DecontX removes more than twice as much signal. Improves the specificity of gene expression. Examples on 10x [pbmc8k dataset](https://www.10xgenomics.com/resources/datasets/8-k-pbm-cs-from-a-healthy-donor-2-standard-2-1-0), [hgmm12k](https://www.10xgenomics.com/datasets/12-k-1-1-mixture-of-fresh-frozen-human-hek-293-t-and-mouse-nih-3-t-3-cells-2-standard-2-1-0) human-mouse dataset, [heart600k](https://singlecell.broadinstitute.org/single_cell/study/SCP1303/single-nuclei-profiling-of-human-dilated-and-hypertrophic-cardiomyopathy) snRNA-seq dataset, pbmc5k, rat6k, near ideal performance on simulated datasets. Python, Jupyter, Docker. [Documentation](https://cellbender.readthedocs.io/en/latest/index.html). <details>
     <summary>Paper</summary>
     Fleming, Stephen J., Mark D. Chaffin, Alessandro Arduini, et al. “Unsupervised Removal of Systematic Background Noise from Droplet-Based Single-Cell Experiments Using CellBender.” Nature Methods 20, no. 9 (2023): 1323–35. https://doi.org/10.1038/s41592-023-01943-7.
+</details>
+
+- <a name="vaeda">[Vaeda](https://github.com/kostkalab/vaeda)</a> - Variational Auto-Encoder for Doublet Annotation, doublet score prediction and binary doublet calls in scRNA-seq data. Uses positive-unlabeled learning (PU-learning, positive examples, unlabeled examples, no confirmed negative examples) and 16 [DoubletCollection](#doubletcollection) datasets. Input - raw count matrix, artificial doublets are created by summation, accounting for library size. Low-dimensional projection, clustering, cluster-aware autoencoder with d=5 lowest dimension. Benchmarked against 8 methods in DoubletCollection, doublets detected by 4 out of 8 methods are reference. AUPRC, performance is similar or better than scDblFinder. Python, integrates with [scanpy](#scanpy). <details>
+    <summary>Paper</summary>
+    Schriever, Hannah, and Dennis Kostka. “Vaeda Computationally Annotates Doublets in Single-Cell RNA Sequencing Data.” Bioinformatics 39, no. 1 (2023): btac720. https://doi.org/10.1093/bioinformatics/btac720.
+</details>
+
+- <a name="chord">Chord</a> - an ensemble doublet detection method. Three steps: 1) generating training data (artificial doublets by weighted summation) after coarse removal of doublets detected by all methods, 2) Generalized Boosted Regression Modeling (GBM) model on predictions from three methods, [DoubletFinder](#doubletfinder), bcds, cxds, 3) doublet prediction on another dataset. ChordP (plus) version incorporates [Scrublet](#scrublet) and DoubletDetection. AUROC and AUPRC for benchmarking, generally outperforms bcds, cxds, doubletCells, DoubletDetection, DoubletFinder, Scrublet, [Solo](#solo) on seven ground-truth datasets. Improves DEG and trajectory analyses. <details>
+    <summary>Paper</summary>
+    Xiong, Ke-Xu, Han-Lin Zhou, Cong Lin, et al. “Chord: An Ensemble Machine Learning Algorithm to Identify Doublets in Single-Cell RNA Sequencing Data.” Communications Biology 5, no. 1 (2022): 510. https://doi.org/10.1038/s42003-022-03476-9.
+</details>
+
+- <a name="scar">[scAR](https://github.com/Novartis/scAR)</a> - single-cell Ambient Removal, utilizes the hypothesis developed in [SoupX](#soupx) that the background signal is equally distributed among cells. Models ambient signals using Binomial or Poisson distribution with fixed probabilities per feature, estimated by averaging cell-free droplets. For cell-containing droplets, two hidden parameters (noise ratio and native expression frequencies) are estimated using the variational autoencoder framework. Applied to single-cell CRISPR screens (CROP-seq), CITE-seq, scRNA-seq, outperforms totalVI, DSB, [scVI](#scvi). Python. <details>
+    <summary>Paper</summary>
+    Sheng, Caibin, Rui Lopes, Gang Li, et al. “Probabilistic Machine Learning Ensures Accurate Ambient Denoising in Droplet-Based Single-Cell Omics.” Preprint, bioRxiv, January 14, 2022. https://doi.org/10.1101/2022.01.14.476312.
 </details>
 
 - <a name="xenocell">[XenoCell](https://gitlab.com/XenoCell/XenoCell)</a> - removal of multiplets in PDX scRNA-seq data. Multiplet - cells from human and mouse captured in one cell. Assumes 50/50% of human/mouse cells, 10% mouse reads in host-specific reads cutoff. Removes mouse cells but does not introduce biases. Python, utilizes Xenome and the combined genome, wrapped in a Docker image. Input - paired-end FASTQs. <details>
     <summary>Paper</summary>
     Cheloni, Stefano, Roman Hillje, Lucilla Luzi, Pier Giuseppe Pelicci, and Elena Gatti. “XenoCell: Classification of Cellular Barcodes in Single Cell Experiments from Xenograft Samples.” BMC Medical Genomics 14, no. 1 (December 2021): 34. https://doi.org/10.1186/s12920-021-00872-8.
+</details>
+
+- Benchmarking of genetic demultiplexing of pooled scRNA-seq cancer samples. Two demultiplexing algorithms (Vireo and [demuxlet](#demuxlet)) and 5 strategies for selecting the genotype reference list of SNPs used in the demultiplexing algorithms. [GitHub](https://github.com/lmweber/snp-dmx-cancer). <details>
+    <summary>Paper</summary>
+    Weber, Lukas M., Ariel A. Hippen, Peter F. Hickey, et al. “Genetic Demultiplexing of Pooled Single-Cell RNA-Sequencing Samples in Cancer Facilitates Effective Experimental Design.” GigaScience 10, no. 9 (2021): giab062. https://doi.org/10.1093/gigascience/giab062.
 </details>
 
 - <a name="doubletcollection">[DoubletCollection](https://github.com/xnnba1984/DoubletCollection)</a> - R package accompanying the benchmarking review for installing eight doublet detection methods and detecting doublets in 16 experimental and many simulated ([scDesign](#scdesign), [Splatter](#splatter)) data with doublet annotations. Protocol for downstream analyses and performance evaluation. scDblFinder has excellent detection accuracy and high computational efficiency. Preprocessed data as RDS objects on [Zenodo](https://doi.org/10.5281/zenodo.4562782). <details>
@@ -341,6 +467,21 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Weber, Leah L., Palash Sashittal, and Mohammed El-Kebir. “doubletD: Detecting Doublets in Single-Cell DNA Sequencing Data.” Bioinformatics 37, no. supplement 1 (2021): i214–i221. https://doi.org/10.1093/bioinformatics/btab266.
 </details>
 
+- <a name="mltiplet">[MLtiplet](https://github.com/rbr1/MLtiplet)</a> - doublet/multiplet detection from scRNA-seq data. Utilizes VDJ-seq or CITE-seq to detect discordant VDJ sequences/mutually exclusive cell staining patterns indicative of doublets, learns the features of doublets and builds a classifier (logistic regression). Mito-ribo ratio as an additional feature. Training data includes top 1% of [DoubletFinder](#doubletfinder) doublets. Compared with DoubletFinder using simulated doublet datasets. Performs well on other datasets. <details>
+    <summary>Paper</summary>
+    Sun, Bo, Emmanuel Bugarin-Estrada, Lauren Elizabeth Overend, Catherine Elizabeth Walker, Felicia Anna Tucci, and Rachael Jennifer Mary Bashford-Rogers. “Double-Jeopardy: scRNA-Seq Doublet/Multiplet Detection Using Multi-Omic Profiling.” Cell Reports Methods 1, no. 1 (2021): 100008. https://doi.org/10.1016/j.crmeth.2021.100008.
+</details>
+
+- <a name="soupx">[SoupX](https://github.com/constantAmateur/SoupX)</a> - quantifying the extent of ambient RNA contamination and background-correcting cell expression profiles. Three-step algorithm: estimate the ambient mRNA expression profile from empty droplets; estimate (or manually set) the contamination fraction of UMIs originating from the background in each cell; correct the expression of each cell using the ambient mRNA expression profile and estimated contamination in a multinomial likelihood framework. Assumption - the relative abundance of genes from the background does not differ between cells. Improves the fold change contrast for marker genes, some cells changed clusters reducing biological misinterpretation. Mentions but does not benchmark [souporcell](#souporcell), [CellBender](#cellbender), [DecontX](#decontx). <details>
+    <summary>Paper</summary>
+    Young, Matthew D., and Sam Behjati. “SoupX Removes Ambient RNA Contamination from Droplet-Based Single-Cell RNA Sequencing Data.” GigaScience 9, no. 12 (2020): giaa151. https://doi.org/10.1093/gigascience/giaa151.
+</details>
+
+- <a name="decontx">[DecontX](https://github.com/campbio/celda)</a> - removal of ambient RNA from scRNA-seq data. Bayesian method, assumes the observed expression of a cell is a mixture of counts from two multinomial distributions, a distribution of native transcript counts from the cell's actual population and a distribution of contaminating transcripts from all other cell populations. Similar to latent Dirichlet allocation (LDA). Addresses doublet/multiplet problem, removes cross-species contamination in human-mouse cell mixtures. Consistent with [Scrublet](#scrublet) and [demuxlet](#demuxlet). Applied to different protocols, 10x has the lowest contamination level, CEL-seq2 the highest. Part of the [celda](#celda) R package. <details>
+    <summary>Paper</summary>
+    Yang, Shiyi, Sean E. Corbett, Yusuke Koga, et al. “Decontamination of Ambient RNA in Single-Cell RNA-Seq with DecontX.” Genome Biology 21, no. 1 (2020): 57. https://doi.org/10.1186/s13059-020-1950-6.
+</details>
+
 - <a name="solo">[Solo](https://github.com/calico/Solo)</a> - semi-supervised deep learning for doublet identification. Variational autoencoder ([scVI](#scvi)) followed by a classifier to detect doublets. Compared with [Scrublet](#scrublet) and [DoubletFinder](#doubletfinder), improves area under the precision-recall curve. <details>
     <summary>Paper</summary>
     Bernstein, Nicholas J., Nicole L. Fong, Irene Lam, Margaret A. Roy, David G. Hendrickson, and David R. Kelley. “Solo: Doublet Identification in Single-Cell RNA-Seq via Semi-Supervised Deep Learning.” Cell Systems 11, no. 1 (2020): 95-101.e5. https://doi.org/10.1016/j.cels.2020.05.010.
@@ -349,6 +490,31 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - <a name="souporcell">[souporcell](https://github.com/wheaton5/souporcell)</a> - variant-based deconvolution of donors in scRNA-seq data. Clustering problem of cells x variant (number of reads supporting each allele), fit a mixture model with the cluster centers represented as the alternate allele fraction for each locus in the cluster. A deterministic annealing variant of the expectation maximization algorithm. Doublet identification by modeling alleles from beta-binomial distribution. Outperforms vireo and scSplit in simulated and experimental data. <details>
     <summary>Paper</summary>
     Heaton, Haynes, Arthur M. Talman, Andrew Knights, et al. “Souporcell: Robust Clustering of Single-Cell RNA-Seq Data by Genotype Without Reference Genotypes.” Nature Methods 17, no. 6 (2020): 615–20. https://doi.org/10.1038/s41592-020-0820-1.
+</details>
+
+- <a name="celltag">[CellTag](https://github.com/morris-lab/CellTag-Classifier)</a> - genetic barcode-based multiplexing method for creating cell populations with heritable barcodes using 8nt barcodes delivered via lentivirus. Sample mixing and species mixing experiments. <details>
+    <summary>Paper</summary>
+    Guo, Chuner, Wenjun Kong, Kenji Kamimoto, et al. “CellTag Indexing: Genetic Barcode-Based Sample Multiplexing for Single-Cell Genomics.” Genome Biology 20, no. 1 (2019): 90. https://doi.org/10.1186/s13059-019-1699-y.
+</details>
+
+- <a name="doubletdecon">[DoubletDecon](https://github.com/EDePasquale/DoubletDecon)</a> - deconvolution-based method for doublet identification. Identifies synthetic, mixed-species, genetic, and cell-hashing cell doublets. First, clusters the data, defines cluster centroids and creates deconvolution references, deconvolution cell profiles (DCPs). Transcriptionally similar clusters are merged. Synthetic doublets are generated, and cells whose DCP is most similar to the DCP of synthetic doublet clusters are considered putative doublets. These cells are removed and regrouped by their top deconvolution contributions in the recluster step. Putative doublets are returned to the original clusters, remaining are doublets. On mixed-species data - 95% sensitivity and 97% specificity. Performance similar to [Demuxlet](#demuxlet); [Scrublet](#scrublet) and [DoubletFinder](#doubletfinder) vary depending on parameters. Consensus approach performs best, multiple DoubletDecon runs are recommended. <details>
+    <summary>Paper</summary>
+    DePasquale, Erica A. K., Daniel J. Schnell, Pieter-Jan Van Camp, et al. “DoubletDecon: Deconvoluting Doublets from Single-Cell RNA-Sequencing Data.” Cell Reports 29, no. 6 (2019): 1718-1727.e8. https://doi.org/10.1016/j.celrep.2019.09.082.
+</details>
+
+- <a name="demuxem">[DemuxEM](https://github.com/lilab-bcb/demuxEM)</a> - Expectation-Maximization algorithm to detect inter-sample multiplets and assign singlets to their sample of origin. Input: a vector of hashtag UMI counts (a mixture of signal from the nucleus' sample of origin and background hashtag UMIs). Estimates the background distribution based on hashtag UMIs from empty droplets identified by k-means clustering with k = 2. Low UMI samples (<10 UMIs) are left unassigned. Assignments are robust to changes in the definition of background distribution, Dirichlet prior concentration parameter on the samples, and sequencing depth. Tested on male and female cell mixtures, human and mouse mixtures. Excellent agreement with [Demuxlet](#demuxlet). snRNA-seq data, nucleus hashing using DNA-barcoded antibodies does not alter the transcriptome. <details>
+    <summary>Paper</summary>
+    Gaublomme, Jellert T., Bo Li, Cristin McCabe, et al. “Nuclei Multiplexing with Barcoded Antibodies for Single-Nucleus Genomics.” Nature Communications 10, no. 1 (2019): 2907. https://doi.org/10.1038/s41467-019-10756-2.
+</details>
+
+- <a name="multi-seq">[MULTI-seq](https://github.com/chris-mcginnis-ucsf/MULTI-seq)</a> - sample multiplexing using lipid-tagged indices for single-cell and single-nucleus RNA-seq. Minimal sample processing preserving viability and gene expression. Improves doublet classification, multiplet detection in PDXs. <details>
+    <summary>Paper</summary>
+    McGinnis, Christopher S., David M. Patterson, Juliane Winkler, et al. “MULTI-seq: Sample Multiplexing for Single-Cell RNA Sequencing Using Lipid-Tagged Indices.” Nature Methods 16, no. 7 (2019): 619–26. https://doi.org/10.1038/s41592-019-0433-8.
+</details>
+
+- Multiplexing scRNA-seq by transient transfection of short barcoding oligos (SBOs, sample barcode and a poly-A sequence). Tested on species mixing experiment, perfect performance. Time-resolved expression profiles of drug perturbations. <details>
+    <summary>Paper</summary>
+    Shin, Dongju, Wookjae Lee, Ji Hyun Lee, and Duhee Bang. “Multiplexed Single-Cell RNA-Seq via Transient Barcoding for Simultaneous Expression Profiling of Various Drug Perturbations.” Science Advances 5, no. 5 (2019): eaav2249. https://doi.org/10.1126/sciadv.aav2249.
 </details>
 
 - <a name="doubletfinder">[DoubletFinder](https://github.com/chris-mcginnis-ucsf/DoubletFinder)</a> - doublet detection using gene expression data. Simulates artificial doublets, incorporate them into existing scRNA-seq data. Integrates with [Seurat](#seurat) (Figure 1). Three input parameters (the expected number of doublets, the number of artificial doublets pN, the neighborhood size pK), need to be tailored to data with different number of cell types and magnitudes of transcriptional heterogeneity. Bimodality Coefficient maximization to select pK. Benchmarked against ground-truth scRNA-seq datasets. Not optimal for homogeneous data. <details>
@@ -361,12 +527,22 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Wolock, Samuel L., Romain Lopez, and Allon M. Klein. “Scrublet: Computational Identification of Cell Doublets in Single-Cell Transcriptomic Data.” Cell Systems 8, no. 4 (2019): 281-291.e9. https://doi.org/10.1016/j.cels.2018.11.005.
 </details>
 
+- **Cell Hashing** - sample multiplexing and doublet detection using oligo-tagged antibodies (hashtags, HTOs) against ubiquitously expressed surface proteins (CITE-seq-based). Samples are labeled, pooled, and demultiplexed by HTO counts (negative binomial background model), enabling identification of cross-sample multiplets, super-loading of droplet systems, and recovery of low-RNA cells from ambient RNA. Demonstrated on PBMCs from eight donors (10x Genomics), validated by genotype-based [demuxlet](#demuxlet). Demultiplexing implemented in [Seurat](https://github.com/satijalab/seurat). Data: GSE108313. [Protocols](https://www.cite-seq.com). <details>
+    <summary>Paper</summary>
+    Stoeckius, Marlon, Shiwei Zheng, Brian Houck-Loomis, et al. “Cell Hashing with Barcoded Antibodies Enables Multiplexing and Doublet Detection for Single Cell Genomics.” Genome Biology 19, no. 1 (2018): 224. https://doi.org/10.1186/s13059-018-1603-1.
+</details>
+
 - <a name="demuxlet">[demuxlet](https://github.com/statgen/demuxlet)</a> - doublet detection based on genetic variation. Applicable to multiplex sequencing of different individuals (recommended when samples have distinct genotypes), enables super-loading. 50SNPs are sufficient to assign singlets and doublets. A statistical model evaluating the likelihood of observing RNA-seq reads overlapping a set of SNPs from each cell-containing droplet. <details>
     <summary>Paper</summary>
     Kang, Hyun Min, Meena Subramaniam, Sasha Targ, Michelle Nguyen, Lenka Maliskova, Elizabeth McCarthy, Eunice Wan, et al. “Multiplexed Droplet Single-Cell RNA-Sequencing Using Natural Genetic Variation.” Nature Biotechnology 36, no. 1 (January 2018): 89–94. https://doi.org/10.1038/nbt.4042.
 </details>
 
 ## Normalization
+
+- Overdispersion in scRNA-seq data. Poisson cannot capture other biological variability, especially for highly expressed genes. Gene overdispersion varies as a function of abundance. Negative binomial performs best. [Code](https://github.com/saketkc/scRNA_NB_comparison). <details>
+    <summary>Paper</summary>
+    Choudhary, Saket, and Rahul Satija. “Comparison and Evaluation of Statistical Error Models for scRNA-Seq.” Genome Biology 23, no. 1 (2022): 27. https://doi.org/10.1186/s13059-021-02584-9.
+</details>
 
 - <a name="sctransform">[sctransform](https://cran.r-project.org/web/packages/sctransform/)</a> - using the Pearson residuals from regularized negative binomial regression where sequencing depth is utilized as a covariate to remove technical artifacts. Interfaces with [Seurat](#seurat). <details>
     <summary>Paper</summary>
@@ -376,6 +552,36 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - <a name="scnorm">[SCnorm](https://www.biostat.wisc.edu/~kendzior/SCNORM/)</a> - normalization for single-cell data. Quantile regression to estimate the dependence of transcript expression on sequencing depth for every gene. Genes with similar dependence are then grouped, and a second quantile regression is used to estimate scale factors within each group. Within-group adjustment for sequencing depth is then performed using the estimated scale factors to provide normalized estimates of expression. Good statistical methods description. <details>
     <summary>Paper</summary>
     Bacher, Rhonda, Li-Fang Chu, Ning Leng, et al. “SCnorm: Robust Normalization of Single-Cell RNA-Seq Data.” Nature Methods 14, no. 6 (2017): 584–86. https://doi.org/10.1038/nmeth.4263.
+</details>
+
+- Review of scRNA-seq normalization methods. Noise, sparsity. Cell- and gene-specific effects. Bulk RNA-seq normalization methods do not work well. Overview of RPKM, TPM, TMM, DESeq normalizations. Spike-in based normalization methods. <details>
+    <summary>Paper</summary>
+    Vallejos, Catalina A., Davide Risso, Antonio Scialdone, Sandrine Dudoit, and John C. Marioni. “Normalizing Single-Cell RNA Sequencing Data: Challenges and Opportunities.” Nature Methods 14, no. 6 (2017): 565–71. https://doi.org/10.1038/nmeth.4292.
+</details>
+
+- <a name="census">[Census](https://github.com/cole-trapnell-lab/monocle-release)</a> - converting scRNA-seq relative expression levels into relative transcript counts without the need for experimental spike-in controls or UMIs. Differential splicing analysis. Part of the [Monocle 2](#monocle-2) suite. <details>
+    <summary>Paper</summary>
+    Qiu, Xiaojie, Andrew Hill, Jonathan Packer, Dejun Lin, Yi-An Ma, and Cole Trapnell. “Single-Cell mRNA Quantification and Differential Analysis with Census.” Nature Methods 14, no. 3 (2017): 309–15. https://doi.org/10.1038/nmeth.4150.
+</details>
+
+- <a name="grm">[GRM](http://wanglab.ucsd.edu/star/GRM)</a> - normalization and noise reduction of scRNA-seq data using spike-in ERCC controls. Gamma regression model fitted between log-transformed read counts (FPKM, RPKM, TPM) and known ERCC concentrations (polynomial of degree 1-4, maximum likelihood), then used to predict de-noised molecular concentrations of genes in each cell. Reduces technical noise (CV^2 of ERCCs reduced by 70% on average) and improves clustering of mouse lung cells by developmental stage. Outperforms FPKM, TMM, and FQ normalization. R implementation. <details>
+    <summary>Paper</summary>
+    Ding, Bo, Lina Zheng, Yun Zhu, et al. “Normalization and Noise Reduction for Single Cell RNA-Seq Experiments.” Bioinformatics 31, no. 13 (2015): 2225–27. https://doi.org/10.1093/bioinformatics/btv122.
+</details>
+
+- Quantification of sampling noise and global cell-to-cell variation in sequencing efficiency. Three noise models. 4-bases-long UMIs are sufficient for transcript quantification, improve CV. Negative binomial component of expressed genes. Statistics of transcript counting from UMIs, negative binomial distribution, noise models. <details>
+    <summary>Paper</summary>
+    Grün, Dominic, Lennart Kester, and Alexander van Oudenaarden. “Validation of Noise Models for Single-Cell Transcriptomics.” Nature Methods 11, no. 6 (2014): 637–40. https://doi.org/10.1038/nmeth.2930.
+</details>
+
+- Technical noise in scRNA-seq experiments. Technical vs. biological noise. Spike-ins to estimate technical noise, can be approximated with Poisson distribution. Distinguishing technical and biological noise to detect highly variable genes. <details>
+    <summary>Paper</summary>
+    Brennecke, Philip, Simon Anders, Jong Kyoung Kim, et al. “Accounting for Technical Noise in Single-Cell RNA-Seq Experiments.” Nature Methods 10, no. 11 (2013): 1093–95. https://doi.org/10.1038/nmeth.2645.
+</details>
+
+- Review of assumptions in global gene expression analysis (microarrays, RNA-seq, NanoString). Standard normalization assumes cells produce similar amounts of RNA, which fails under transcriptional amplification (e.g., high c-Myc cells have 2-3 times more total RNA), leading to erroneous interpretation. Recommends spike-in RNA standards (ERCC), added in proportion to the number of cells, and normalization to cell number (loess regression on spike-ins) as the default for expression experiments. Data: GSE40784. <details>
+    <summary>Paper</summary>
+    Lovén, Jakob, David A. Orlando, Alla A. Sigova, et al. “Revisiting Global Gene Expression Analysis.” Cell 151, no. 3 (2012): 476–82. https://doi.org/10.1016/j.cell.2012.10.012.
 </details>
 
 ## Integration, Batch correction
@@ -405,12 +611,17 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Xu, Chuan, Martin Prete, Simone Webb, et al. “Automatic Cell-Type Harmonization and Integration Across Human Cell Atlas Datasets.” Cell 186, no. 26 (2023): 5876-5891.e20. https://doi.org/10.1016/j.cell.2023.11.026.
 </details>
 
+- <a name="ocat">[OCAT](https://github.com/bowang-lab/OCAT)</a> (One Cell At a Time) - a graph-based method that sparsely encodes single-cell gene expression to integrate data from multiple sources without most variable genes. Idea of the "ghost" cell set. Allows for downstream analysis (cell inference, feature gene selection, trajectory and pseudotime inference). Fast and highly memory efficient. Python. <details>
+    <summary>Paper</summary>
+    Wang, Chloe X., Lin Zhang, and Bo Wang. “One Cell At a Time (OCAT): A Unified Framework to Integrate and Analyze Single-Cell RNA-Seq Data.” Genome Biology 23, no. 1 (2022): 102. https://doi.org/10.1186/s13059-022-02659-1.
+</details>
+
 - <a name="mira">[MIRA](https://github.com/cistrome/MIRA)</a> - scRNA-seq and scATAC-seq multiomics integration. Topic modeling (variational autoencoder) of cell states and regulatory potential modeling (linear integration) of individual gene loci. Local chromatin accessibility-influenced transcriptional expression (LITE) genes, and nonlocal (NITE) genes. Biology of hair follicle differentiation, pseudotime trajectory analysis. Python. <details>
     <summary>Paper</summary>
     Lynch, Allen W., Christina V. Theodoris, Henry W. Long, Myles Brown, X. Shirley Liu, and Clifford A. Meyer. “MIRA: Joint Regulatory Modeling of Multimodal Expression and Chromatin Accessibility in Single Cells.” Nature Methods 19, no. 9 (2022): 1097–108. https://doi.org/10.1038/s41592-022-01595-z.
 </details>
 
-- <a name="mojitoo">[MOJITOO](https://github.com/CostaLab/MOJITOO)</a> (Multi-mOdal Joint IntegraTion of cOmpOnents) - a single cell multi-modal integration method (does not require shared features, e.g., genes), uses canonical correlation analysis. Introduction of two main frameworks: metric learning (WNN, Schema) and latent variable learning ([MOFA](#mofa2), scAI, totalVI, [LIGER](#liger)). Benchmarked against them on bi- and trimodal data (RNA, protein, ATAC). R implementation, compatible with [Seurat](#seurat), Signac. <details>
+- <a name="mojitoo">[MOJITOO](https://github.com/CostaLab/MOJITOO)</a> (Multi-mOdal Joint IntegraTion of cOmpOnents) - a single cell multi-modal integration method (does not require shared features, e.g., genes), uses canonical correlation analysis. Introduction of two main frameworks: metric learning (WNN, Schema) and latent variable learning ([MOFA](#mofa2), [scAI](#scai), totalVI, [LIGER](#liger)). Benchmarked against them on bi- and trimodal data (RNA, protein, ATAC). R implementation, compatible with [Seurat](#seurat), Signac. <details>
     <summary>Paper</summary>
     Cheng, Mingbo, Zhijian Li, and Ivan G. Costa. “MOJITOO: A Fast and Universal Method for Integration of Multimodal Single-Cell Data.” Bioinformatics 38, no. supplement 1 (2022): i282–i289. https://doi.org/10.1093/bioinformatics/btac220.
 </details>
@@ -435,6 +646,16 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Argelaguet, Ricard, Damien Arnol, Danila Bredikhin, Yonatan Deloro, Britta Velten, John C. Marioni, and Oliver Stegle. “MOFA+: A Statistical Framework for Comprehensive Integration of Multi-Modal Single-Cell Data.” Genome Biology 21, no. 1 (December 2020): 111. https://doi.org/10.1186/s13059-020-02015-1.
 </details>
 
+- <a name="scai">[scAI](https://github.com/sqjin/scAI)</a> - integrative analysis of scRNA-seq and scATAC-seq or scMethylation data measured from the same cells (in contrast to different measures sampled from the same cell population). Overview of multi-omics single-cell technologies, methods for data integration in bulk and single-cell samples (MATCHER, [Seurat](#seurat), [LIGER](#liger)), sparsity (scATAC-seq is \~99% sparse and nearly binary). Deconvolution of both single-cell matrices into gene loading and locus loading matrices and a cell loading matrix, in which factors K correspond to loadings of gene, locus, and cell in the K-dimensional space. A strategy to reduce over-aggregation. Cell subpopulations identified by Leiden clustering of the cell loading matrix. Visualization of the low-rank matrices with Sammon mapping. Multi-omics simulation using MOSim, eight scenarios of simulated data, AUROC and Normalized Mutual Information (NMI) assessment of matrix reconstruction quality. Compared with [MOFA](#mofa2), Seurat, LIGER. Tested on 8837 mammalian kidney cells scRNA-seq and scATAC-seq data, 77 mouse ESCs scRNA-seq and scMethylation data. <details>
+    <summary>Paper</summary>
+    Jin, Suoqin, Lihua Zhang, and Qing Nie. “scAI: An Unsupervised Approach for the Integrative Analysis of Parallel Single-Cell Transcriptomic and Epigenomic Profiles.” Genome Biology 21, no. 1 (2020): 25. https://doi.org/10.1186/s13059-020-1932-8.
+</details>
+
+- <a name="unioncom">[UnionCom](https://github.com/caokai1073/UnionCom)</a> - integration of multi-omics single-cell data using unsupervised topological alignment. Based on GUMA (generalized unsupervised manifold alignment) algorithm. Three steps: 1) embedding each single-cell dataset into the geometric distance matrix; 2) aligning distance matrices; 3) projecting unmatched features onto common embedding space. Tested on simulated and experimental data (sc-GEM, scNMT). Neighborhood overlap metric for testing, outperforms [Seurat](#seurat), MMD-MA, [scAlign](#scalign). <details>
+    <summary>Paper</summary>
+    Cao, Kai, Xiangqi Bai, Yiguang Hong, and Lin Wan. “Unsupervised Topological Alignment for Single-Cell Multi-Omics Integration.” Bioinformatics 36, no. supplement 1 (2020): i48–i56. https://doi.org/10.1093/bioinformatics/btaa443.
+</details>
+
 - <a name="icellr">[iCellR](https://cran.r-project.org/web/packages/iCellR/index.html)</a> - interactive R package to work with single-cell data (scRNA-seq, scVDJ-seq, CITE-seq), including batch correction. Combined Coverage Correction Alignment (CCCA) and Combined Principal Component Alignment (CPCA). CCCA - PCA into 30 dimensions, for each cell, take k=10 nearest neighbors, average gene expression, thus imputing the adjusted matrix. CPCA skips imputation, instead PCs themselves get averaged. Similar performance. Tested on nine PBMC datasets provided by the Broad institute to test batch effect. Outperforms [MAGIC](#magic). [Data in text and .rda formats](https://genome.med.nyu.edu/results/external/iCellR/data/). [GitHub](https://github.com/rezakj/iCellR). <details>
     <summary>Paper</summary>
     Khodadadi-Jamayran, Alireza, Joseph Pucella, Hua Zhou, et al. “iCellR: Combined Coverage Correction and Principal Component Alignment for Batch Alignment in Single-Cell Sequencing Analysis.” Preprint, bioRxiv, April 1, 2020. https://doi.org/10.1101/2020.03.31.019109.
@@ -450,7 +671,7 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     DePasquale, Erica A. K., Daniel Schnell, Phillip Dexheimer, et al. “cellHarmony: Cell-Level Matching and Holistic Comparison of Single-Cell Transcriptomes.” Nucleic Acids Research 47, no. 21 (2019): e138. https://doi.org/10.1093/nar/gkz789.
 </details>
 
-- <a name="scalign">[scAlign](https://bioconductor.org/packages/scAlign/)</a> - a deep learning method for alignment and integration of scRNA-seq datasets. Bidirectional mapping via a low-dimensional space. Can perform unsupervised, semi-supervised, and supervised (by cell type labels) integration. Outperforms [scVI](#scvi), [MNN](#mnn), scmap, MINT, [scMERGE](#scmerge), [Scanorama](#scanorama), [Seurat](#seurat) (the latter two perform well). [GitHub](https://github.com/quon-titative-biology/scAlign), [Bioconductor R package](https://bioconductor.org/packages/scAlign/). <details>
+- <a name="scalign">[scAlign](https://bioconductor.org/packages/scAlign/)</a> - a deep learning method for alignment and integration of scRNA-seq datasets. Bidirectional mapping via a low-dimensional space. Can perform unsupervised, semi-supervised, and supervised (by cell type labels) integration. Outperforms [scVI](#scvi), [MNN](#mnn), [scmap](#scmap), MINT, [scMERGE](#scmerge), [Scanorama](#scanorama), [Seurat](#seurat) (the latter two perform well). [GitHub](https://github.com/quon-titative-biology/scAlign), [Bioconductor R package](https://bioconductor.org/packages/scAlign/). <details>
     <summary>Paper</summary>
     Johansen, Nelson, and Gerald Quon. “scAlign: A Tool for Alignment, Integration, and Rare Cell Identification from scRNA-Seq Data.” Genome Biology 20, no. 1 (December 2019): 166. https://doi.org/10.1186/s13059-019-1766-4.
 </details>
@@ -480,14 +701,14 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Welch, Joshua D., Velina Kozareva, Ashley Ferreira, Charles Vanderburg, Carly Martin, and Evan Z. Macosko. “Single-Cell Multi-Omic Integration Compares and Contrasts Features of Brain Cell Identity.” Cell 177, no. 7 (2019): 1873-1887.e17. https://doi.org/10.1016/j.cell.2019.05.006.
 </details>
 
-- <a name="seurat-v3">[Seurat v.3](https://satijalab.org/seurat/)</a> - integration of multiple scRNA-seq and other single-cell omics (spatial transcriptomics, scATAC-seq, immunophenotyping), including batch correction. Anchors as reference to harmonize multiple datasets. Canonical Correlation Analysis (CCA) coupled with Mutual Nearest Neighbors ([MNN](#mnn)) to identify shared subpopulations across datasets. CCA to reduce dimensionality, search for MNN in the low-dimensional representation. Shared Nearest Neighbor (SNN) graphs to assess similarity between two cells. Outperforms scmap. Extensive validation on multiple datasets (Human Cell Atlas, [STARmap](#starmap) mouse visual cortex spatial transcriptomics, [Tabula Muris](#tabula-muris), 10X Genomics datasets, others in STAR methods). Data normalization, variable feature selection within- and between datasets, anchor identification using CCA (methods), their scoring, batch correction, label transfer, imputation. Methods correspond to details of each Seurat function. Preprocessing of real single-cell data. [GitHub with code for the paper](https://github.com/satijalab/Integration2019) <details>
-    <summary>Paper</summary>
-    Stuart, Tim, Andrew Butler, Paul Hoffman, et al. “Comprehensive Integration of Single-Cell Data.” Cell 177, no. 7 (2019): 1888-1902.e21. https://doi.org/10.1016/j.cell.2019.05.031.
-</details>
-
 - <a name="scmerge">[scMerge](https://github.com/SydneyBioX/scMerge/)</a> - R package for batch effect removal and normalization of multiple scRNA-seq datasets. fastRUVIII batch removal method. Tested on 14 datasets, compared with scran, [MNN](#mnn), ComBat, [Seurat](#seurat), [ZINB-WaVE](#zinb-wave) using Silhouette, ARI - better separation of clusters, pseudotime reconstruction. <details>
     <summary>Paper</summary>
     Lin, Yingxin, Shila Ghazanfar, Kevin Y. X. Wang, et al. “scMerge Leverages Factor Analysis, Stable Expression, and Pseudoreplication to Merge Multiple Single-Cell RNA-Seq Datasets.” Proceedings of the National Academy of Sciences 116, no. 20 (2019): 9775–84. https://doi.org/10.1073/pnas.1820006116.
+</details>
+
+- Assessment of missing data and technical variability in scRNA-seq using 15 public datasets, including three with matched bulk RNA-seq. Proportion of zeros varies widely across cells and studies (detection rate <1% to 65%). More zeros than expected, especially for lowly expressed genes; detection probability varies from cell to cell (missing not at random). Detection rate is a major source of cell-to-cell variation (correlates with principal components), and batch effects can drive it, leading to false discovery of new cell groups. Biological conditions often confounded with batches. Recommends biological replicates randomized across sequencing runs and lanes. [Code](https://github.com/stephaniehicks/scBatchPaper). <details>
+    <summary>Paper</summary>
+    Hicks, Stephanie C., F. William Townes, Mingxiang Teng, and Rafael A. Irizarry. “Missing Data and Technical Variability in Single-Cell RNA-Sequencing Experiments.” Biostatistics 19, no. 4 (2018): 562–78. https://doi.org/10.1093/biostatistics/kxx053.
 </details>
 
 - <a name="mnn">[MNN](https://bioconductor.org/packages/scran/)</a> - mutual nearest neighbors method for single-cell batch correction. Assumptions: MNN exist between batches, batch is orthogonal to the biology. Cosine normalization, Euclidean distance, a pair-specific batch-correction vector as a vector difference between the expression profiles of the paired cells using selected genes of interest and hypervariable genes. Supplementary note 5 - algorithm. mnnCorrect function in the [scran](https://bioconductor.org/packages/scran/) package. [Code for paper](https://github.com/MarioniLab/MNN2017/). Also implemented in the [batchelor](https://bioconductor.org/packages/batchelor/) package - single-cell batch correction methods, by Aaron Lun. <details>
@@ -495,11 +716,21 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Haghverdi, Laleh, Aaron T. L. Lun, Michael D. Morgan, and John C. Marioni. “Batch Effects in Single-Cell RNA-Sequencing Data Are Corrected by Matching Mutual Nearest Neighbors.” Nature Biotechnology 36, no. 5 (2018): 421–27. https://doi.org/10.1038/nbt.4091.
 </details>
 
+- Integration of multiple scRNA-seq datasets across conditions, technologies, and species, analogous to batch effect removal. Canonical Correlation Analysis (CCA) learns a shared gene correlation structure that is conserved between the datasets. Good methods description. Implemented in the [Seurat](https://cran.r-project.org/web/packages/Seurat/index.html) package (v2). <details>
+    <summary>Paper</summary>
+    Butler, Andrew, Paul Hoffman, Peter Smibert, Efthymia Papalexi, and Rahul Satija. “Integrating Single-Cell Transcriptomic Data Across Different Conditions, Technologies, and Species.” Nature Biotechnology 36, no. 5 (2018): 411–20. https://doi.org/10.1038/nbt.4096.
+</details>
+
 - <a name="sclvm">[scLVM](https://github.com/PMBio/scLVM)</a> - a modelling framework for single-cell RNA-seq data that can be used to dissect the observed heterogeneity into different sources and remove the variation explained by latent variables. Can correct for the cell cycle effect. Applied to naive T cells differentiating into TH2 cells. [f-scLVM](https://github.com/bioFAM/slalom) - factorial single-cell latent variable model guided by pathway annotations to infer interpretable factors behind heterogeneity. PCA components are annotated by correlated genes and their enrichment in pathways. Decomposition of the original gene expression matrix to a sum of annotated, unannotated, and confounding components. Applied to their own naive T to TH2 cells, mESCs, reanalyzed 3005 neuronal cells. Simulated data. <details>
     <summary>Paper</summary>
     Buettner, Florian, Naruemon Pratanwanich, Davis J. McCarthy, John C. Marioni, and Oliver Stegle. “f-scLVM: Scalable and Versatile Factor Analysis for Single-Cell RNA-Seq.” Genome Biology 18, no. 1 (2017): 212. https://doi.org/10.1186/s13059-017-1334-8.
 
     Buettner, Florian, Kedar N. Natarajan, F. Paolo Casale, et al. “Computational Analysis of Cell-to-Cell Heterogeneity in Single-Cell RNA-Sequencing Data Reveals Hidden Subpopulations of Cells.” Nature Biotechnology 33, no. 2 (2015): 155–60. https://doi.org/10.1038/nbt.3102.
+</details>
+
+- <a name="seurat-v3">[Seurat v.3](https://satijalab.org/seurat/)</a> - integration of multiple scRNA-seq and other single-cell omics (spatial transcriptomics, scATAC-seq, immunophenotyping), including batch correction. Anchors as reference to harmonize multiple datasets. Canonical Correlation Analysis (CCA) coupled with Mutual Nearest Neighbors ([MNN](#mnn)) to identify shared subpopulations across datasets. CCA to reduce dimensionality, search for MNN in the low-dimensional representation. Shared Nearest Neighbor (SNN) graphs to assess similarity between two cells. Outperforms [scmap](#scmap). Extensive validation on multiple datasets (Human Cell Atlas, [STARmap](#starmap) mouse visual cortex spatial transcriptomics, [Tabula Muris](#tabula-muris), 10X Genomics datasets, others in STAR methods). Data normalization, variable feature selection within- and between datasets, anchor identification using CCA (methods), their scoring, batch correction, label transfer, imputation. Methods correspond to details of each Seurat function. Preprocessing of real single-cell data. [GitHub with code for the paper](https://github.com/satijalab/Integration2019) <details>
+    <summary>Paper</summary>
+    Stuart, Tim, Andrew Butler, Paul Hoffman, et al. “Comprehensive Integration of Single-Cell Data.” Cell 177, no. 7 (2019): 1888-1902.e21. https://doi.org/10.1016/j.cell.2019.05.031.
 </details>
 
 ## Imputation
@@ -581,14 +812,24 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 
 ## Dimensionality reduction
 
-- Review of manifold learning-based methods for denoising scRNA-seq data, revealing gene interactions, extracting pseudotime progressions with model fitting, visualizing the cellular state space via dimensionality reduction, and clustering. Manifold = a mathematical construct that represents a locally-Euclidean smoothly varying space. Modeling single-cell data as a manifold: 1. a graph based on local affinities such as the minimal spanning tree or a k-nearest neighbors (nn); 2. data diffusion. Applications: 1. Denoising and gene interactions ([Seurat](#seurat), [ZIFA](#zifa), [CIDR](#cidr), PCoA, [scIMPUTE](#scimpute), [SAVER](#saver), [MAGIC](#magic), DREMI); 2. Pseudotime ([Monocle](#monocle), [Wishbone](#wishbone), Wanderlust, Diffusion Pseudotime); 3. Dimensionality reduction (t-SNE, diffusion map, [PHATE](#phate)); 4. Density estimation and clustering (k-nn graph, [PhenoGraph](#phenograph)). Future directions in manifold learning. <details>
+- Review of manifold learning-based methods for denoising scRNA-seq data, revealing gene interactions, extracting pseudotime progressions with model fitting, visualizing the cellular state space via dimensionality reduction, and clustering. Manifold = a mathematical construct that represents a locally-Euclidean smoothly varying space. Modeling single-cell data as a manifold: 1. a graph based on local affinities such as the minimal spanning tree or a k-nearest neighbors (nn); 2. data diffusion. Applications: 1. Denoising and gene interactions ([Seurat](#seurat), [ZIFA](#zifa), [CIDR](#cidr), PCoA, [scIMPUTE](#scimpute), [SAVER](#saver), [MAGIC](#magic), DREMI); 2. Pseudotime ([Monocle](#monocle), [Wishbone](#wishbone), [Wanderlust](#wanderlust), Diffusion Pseudotime); 3. Dimensionality reduction (t-SNE, diffusion map, [PHATE](#phate)); 4. Density estimation and clustering (k-nn graph, [PhenoGraph](#phenograph)). Future directions in manifold learning. <details>
     <summary>Paper</summary>
     Moon, Kevin R., Jay S. Stanley, Daniel Burkhardt, David van Dijk, Guy Wolf, and Smita Krishnaswamy. “Manifold Learning-Based Methods for Analyzing Single-Cell RNA-Sequencing Data.” Current Opinion in Systems Biology 7 (February 2018): 36–46. https://doi.org/10.1016/j.coisb.2017.12.008.
+</details>
+
+- Critique of two-dimensional embeddings (t-SNE, [UMAP](#umap)) of single-cell data. Extensive distortion of local and global structure (distances between equidistant cells and nearest neighbors, mixing of conditions) compared with the high-dimensional space. [Picasso](https://github.com/pachterlab/picasso), an autoencoder, fits cells to arbitrary shapes (world map, elephant) with quantitative metrics comparable to or better than t-SNE/UMAP. Proposes semi-supervised reduction to higher dimensions guided by metadata ([MCML](https://github.com/pachterlab/MCML), multi-class, multi-label). <details>
+    <summary>Paper</summary>
+    Chari, Tara, and Lior Pachter. “The Specious Art of Single-Cell Genomics.” PLOS Computational Biology 19, no. 8 (2023): e1011288. https://doi.org/10.1371/journal.pcbi.1011288.
 </details>
 
 - <a name="multimap">[MultiMAP](https://github.com/Teichlab/MultiMAP)</a> dimensionality reduction algorithm. Works with dataset-specific features (does not require features to be shared across datasets, e.g., 20K-gene scRNA-seq and 100K-peak scATAC-seq datasets). Generalizes the [UMAP](#umap) algorithm to data with different dimensions, constructs a nonlinear manifold, constructs a joint graph on the manifold (MultiGraph), cross-entropy minimization to optimize the low-dimensional embedding of the manifold and data. Allows to specify the influence of each dataset on the embedding. Tested on synthetic and experimental data, including spatial transcriptomics datasets, outperforms [Seurat](#seurat), [LIGER](#liger), iNMF, [Conos](#conos), GLUER, significantly faster and scalable. <details>
     <summary>Paper</summary>
     Jain, Mika Sarkin, Krzysztof Polanski, Cecilia Dominguez Conde, et al. “MultiMAP: Dimensionality Reduction and Integration of Multimodal Data.” Genome Biology 22, no. 1 (2021): 346. https://doi.org/10.1186/s13059-021-02565-y.
+</details>
+
+- <a name="cogaps">[CoGAPS](https://github.com/FertigLab/CoGAPS)</a> - Bayesian non-negative matrix factorization for single-cell data, version 3. Factorizes a gene-by-cell matrix into gene weights and pattern expression across cells (Gibbs sampling, sparsity-adapting prior). Asynchronous updates allow parallelization while keeping the Markov chain equivalent to the sequential one. Sparse data structures reduce memory and run time (more efficient when data is >80% sparse). Can analyze 1000 times more cells. Input: data matrix or SingleCellExperiment object. Bioconductor package. <details>
+    <summary>Paper</summary>
+    Sherman, Thomas D., Tiger Gao, and Elana J. Fertig. “CoGAPS 3: Bayesian Non-Negative Matrix Factorization for Single-Cell Analysis with Asynchronous Updates and Sparse Data Structures.” BMC Bioinformatics 21, no. 1 (2020): 453. https://doi.org/10.1186/s12859-020-03796-9.
 </details>
 
 - <a name="poincare-maps">[Poincare maps](https://github.com/facebookresearch/PoincareMaps)</a> for two-dimensional scRNA-seq data representation. Preserves local and global distances, hierarchy, the center of the Poincare disk can be considered as a root node. Three-step procedure: 1) k-nearest-neighbor graph, 2) global geodesic distances from the kNN graph, 3) two-dimensional embeddings in the Poincare disk with hyperbolic distances preserve the inferred geodesic distances. Compared with t-SNE, [UMAP](#umap), PCA, [Monocle 2](#monocle-2), [SAUCIE](#saucie) and several other visualization and lineage detection methods. Two metrics to compare embeddings, Qlocal and Qglobal. References to several public datasets used for reanalysis. <details>
@@ -599,6 +840,16 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - <a name="phate">[PHATE](https://github.com/KrishnaswamyLab/PHATE)</a> (Potential of Heat-diffusion for Affinity-based Transition Embedding) - low-dimensional embedding, denoising, and visualization, applicable to scRNA-seq, microbiome, SNP, Hi-C (as affinity matrices) and other data. Preserves biological structures and branching better than PCA, tSNE, diffusion maps. Robust to noise and subsampling. Detailed methods description and graphical representation of the algorithm. [Tweetorial](https://twitter.com/KrishnaswamyLab/status/1201935823056199680?s=20). <details>
     <summary>Paper</summary>
     Moon, Kevin R., David van Dijk, Zheng Wang, et al. “Visualizing Structure and Transitions in High-Dimensional Biological Data.” Nature Biotechnology 37, no. 12 (2019): 1482–92. https://doi.org/10.1038/s41587-019-0336-3.
+</details>
+
+- Benchmarking of 18 dimensionality reduction methods using 30 scRNA-seq datasets under different conditions. Figure 5 - practical recommendations, PCA, factor analysis, [ZINB-WaVE](#zinb-wave) perform best overall. [GitHub](https://github.com/xzhoulab/DRComparison). <details>
+    <summary>Paper</summary>
+    Sun, Shiquan, Jiaqiang Zhu, Ying Ma, and Xiang Zhou. “Accuracy, Robustness and Scalability of Dimensionality Reduction Methods for Single-Cell RNA-Seq Analysis.” Genome Biology 20, no. 1 (2019): 269. https://doi.org/10.1186/s13059-019-1898-6.
+</details>
+
+- <a name="glm-pca">[GLM-PCA](https://github.com/willtownes/glmpca)</a> - multinomial model for feature selection and dimension reduction of UMI counts. Negative control data show UMI counts follow multinomial sampling, without zero inflation. PCA on log-normalized counts and highly variable gene selection introduce false variability. Generalized PCA for non-normal distributions (Poisson approximation to multinomial), its fast approximation using deviance residuals, feature selection by deviance. Improves clustering ([Seurat](#seurat), k-means) on ground-truth datasets, compared with PCA on log-CPM and [ZINB-WaVE](#zinb-wave). [Code](https://github.com/willtownes/scrna2019) for the paper. <details>
+    <summary>Paper</summary>
+    Townes, F. William, Stephanie C. Hicks, Martin J. Aryee, and Rafael A. Irizarry. “Feature Selection and Dimension Reduction for Single-Cell RNA-Seq Based on a Multinomial Model.” Genome Biology 20, no. 1 (2019): 295. https://doi.org/10.1186/s13059-019-1861-6.
 </details>
 
 - <a name="opt-sne">[opt-SNE](https://github.com/omiq-ai/Multicore-opt-SNE)</a> - data-driven automated parameter selection for t-SNE clustering. Utilizes Kullback-Leibler divergence evaluation in real time to tailor the early exaggeration and overall number of gradient descent iterations. Evaluated on flow cytometry data. C++/Python implementation. <details>
@@ -621,19 +872,24 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Levitin, Hanna Mendes, Jinzhou Yuan, Yim Ling Cheng, et al. “De Novo Gene Signature Identification from Single-Cell RNA-Seq with Hierarchical Poisson Factorization.” Molecular Systems Biology 15, no. 2 (2019): e8557. https://doi.org/10.15252/msb.20188557.
 </details>
 
+- Comparison of [UMAP](#umap) with t-SNE (Barnes-Hut, [FIt-SNE](#fit-sne) with and without late exaggeration), [scvis](#scvis), and PCA for visualizing single-cell data. Two mass cytometry and one scRNA-seq dataset with well-characterized cell populations. Evaluated on run time, separation of cell populations (random forest accuracy), reproducibility, and preservation of distances. UMAP is fast, the most reproducible, preserves more global structure and continuity of cell subsets, with cluster separation comparable to t-SNE. [Benchmarking code](https://github.com/ebecht/DR_benchmark). <details>
+    <summary>Paper</summary>
+    Becht, Etienne, Leland McInnes, John Healy, et al. “Dimensionality Reduction for Visualizing Single-Cell Data Using UMAP.” Nature Biotechnology 37, no. 1 (2019): 38–44. https://doi.org/10.1038/nbt.4314.
+</details>
+
 - <a name="vasc">[VASC](https://github.com/wang-research/VASC)</a> - deep variational autoencoder for scRNA-seq data for dimensionality reduction and visualization. Tested on twenty datasets vs PCA, tSNE, [ZIFA](#zifa), and [SIMLR](#simlr). Four metrics to assess clustering performance: NMI (normalized mutual information score), ARI (adjusted rand index), HOM (homogeneity) and COM (completeness). No filtering, only log transformation. Keras implementation. [Datasets](https://hemberg-lab.github.io/scRNA.seq.datasets/). <details>
     <summary>Paper</summary>
     Wang, Dongfang, and Jin Gu. “VASC: Dimension Reduction and Visualization of Single-Cell RNA-Seq Data by Deep Variational Autoencoder.” Genomics, Proteomics & Bioinformatics 16, no. 5 (2018): 320–31. https://doi.org/10.1016/j.gpb.2018.08.003.
 </details>
 
-- <a name="umap">[UMAP](http://github.com/lmcinnes/umap)</a> - Uniform Manifold Approximation and Projection, dimensionality reduction using machine learning. Detailed statistical framework. Compared with t-SNE, better preserves global structure. [R implementation](https://github.com/jlmelville/uwot). <details>
-    <summary>Paper</summary>
-    McInnes, Leland, John Healy, and James Melville. “UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction.” Preprint, arXiv, February 9, 2018. https://doi.org/10.48550/arXiv.1802.03426.
-</details>
-
 - <a name="zinb-wave">[ZINB-WAVE](https://bioconductor.org/packages/zinbwave/)</a> - Zero-inflated negative binomial model for normalization, batch removal, and dimensionality reduction. Extends the RUV model with more careful definition of "unwanted" variation as it may be biological. Good statistical derivations in Methods. Refs to real and simulated scRNA-seq datasets. <details>
     <summary>Paper</summary>
     Risso, Davide, Fanny Perraudeau, Svetlana Gribkova, Sandrine Dudoit, and Jean-Philippe Vert. “A General and Flexible Method for Signal Extraction from Single-Cell RNA-Seq Data.” Nature Communications 9, no. 1 (2018): 284. https://doi.org/10.1038/s41467-017-02554-5.
+</details>
+
+- <a name="umap">[UMAP](http://github.com/lmcinnes/umap)</a> - Uniform Manifold Approximation and Projection, dimensionality reduction using machine learning. Detailed statistical framework. Compared with t-SNE, better preserves global structure. [R implementation](https://github.com/jlmelville/uwot). <details>
+    <summary>Paper</summary>
+    McInnes, Leland, John Healy, and James Melville. “UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction.” Preprint, arXiv, February 9, 2018. https://doi.org/10.48550/arXiv.1802.03426.
 </details>
 
 - <a name="cidr">[CIDR](https://github.com/VCCRI/CIDR)</a> - Clustering through Imputation and Dimensionality Reduction. Impute dropouts. Explicitly deconvolve Euclidean distance into distance driven by complete, partially complete, and dropout pairs. Principal Coordinate Analysis. <details>
@@ -644,6 +900,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - <a name="robustautoencoder">[RobustAutoencoder](https://github.com/zc8340311/RobustAutoencoder)</a> - Autoencoder and robust PCA for gene expression representation, robust to outliers. Main idea - split the input data X into two parts, L (reconstructed data) and S (outliers and noise). Grouped "l2,1" norm - an l2 regularizer within a group and then an l1 regularizer between groups. Iterative procedure to obtain L and S. TensorFlow implementation. <details>
     <summary>Paper</summary>
     Zhou, Chong, and Randy C. Paffenroth. “Anomaly Detection with Robust Deep Autoencoders.” In Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 665–74. ACM, 2017. https://doi.org/10.1145/3097983.3098052.
+</details>
+
+- Mathematical proof of low dimensionality of gene expression data. References to low dimensionality, gene modularity. Difference in principal components of deep and shallow sequenced data. Dominant transcriptional programs can be extracted with less than 1% of the typical sequencing depth (>60% of gene set enrichments were retained). <details>
+    <summary>Paper</summary>
+    Heimberg, Graham, Rajat Bhatnagar, Hana El-Samad, and Matt Thomson. “Low Dimensionality in Gene Expression Data Enables the Accurate Extraction of Transcriptional Programs from Shallow Sequencing.” Cell Systems 2, no. 4 (2016): 239–50. https://doi.org/10.1016/j.cels.2016.04.001.
 </details>
 
 - <a name="zifa">[ZIFA](https://github.com/epierson9/ZIFA)</a> - Zero-inflated dimensionality reduction algorithm for single-cell data. Single-cell dimensionality reduction. Model dropout rate as double exponential, give less weights to these counts. EM algorithm that incorporates imputation step for the expected gene expression level of drop-outs. <details>
@@ -659,6 +920,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - <a name="visne">[viSNE](https://cran.r-project.org/web/packages/Rtsne/)</a> - the Barnes-Hut implementation of the t-SNE algorithm, improved and tailored for the analysis of single-cell data. [Details of tSNE](https://www.denovosoftware.com/site/manual/visne.htm), and the [Rtsne R package](https://cran.r-project.org/web/packages/Rtsne/). <details>
     <summary>Paper</summary>
     Amir, El-ad David, Kara L. Davis, Michelle D. Tadmor, et al. “viSNE Enables Visualization of High Dimensional Single-Cell Data and Reveals Phenotypic Heterogeneity of Leukemia.” Nature Biotechnology 31, no. 6 (2013): 545–52. https://doi.org/10.1038/nbt.2594.
+</details>
+
+- <a name="scvis">[scvis](https://bitbucket.org/jerry00/scvis-dev)</a> - dimensionality reduction of single-cell data with a deep generative model (variational autoencoder, Student's t-distribution likelihood, t-SNE objective as a constraint). Preserves local and global neighbor structure. Learns a probabilistic parametric mapping, allowing new cells to be added to an existing embedding. Log-likelihood quantifies mapping uncertainty and helps detect outliers. Input: PCA-projected scRNA-seq or raw CyTOF data. Tested on simulated data, four scRNA-seq datasets (melanoma, oligodendroglioma, mouse retina), and CyTOF data. Compared with t-SNE, parametric t-SNE, GPLVM, and PCA. Python (TensorFlow) command-line tool. <details>
+    <summary>Paper</summary>
+    Ding, Jiarui, Anne Condon, and Sohrab P. Shah. “Interpretable Dimensionality Reduction of Single Cell Transcriptome Data with Deep Generative Models.” Nature Communications 9, no. 1 (2018): 2002. https://doi.org/10.1038/s41467-018-04368-5.
 </details>
 
 ## Clustering
@@ -681,6 +947,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - <a name="celda">[celda](https://github.com/compbiomed/celda)</a> - CEllular Latent Dirichlet Allocation. Simultaneous clustering of cells into subpopulations and genes into transcriptional states. [Tutorials](https://compbiomed.github.io/celda_tutorials/). <details>
     <summary>Paper</summary>
     Wang, Zhe, Shiyi Yang, Yusuke Koga, et al. “Celda: A Bayesian Model to Perform Co-Clustering of Genes into Modules and Cells into Subpopulations Using Single-Cell RNA-Seq Data.” NAR Genomics and Bioinformatics 4, no. 3 (2022): lqac066. https://doi.org/10.1093/nargab/lqac066.
+</details>
+
+- <a name="minicore">[minicore](https://github.com/dnbaker/minicore)</a> - library for fast k-means++ center finding and k-means clustering of scRNA-seq data. Works with sparse counts and dense dimensionality-reduced data. Vectorized weighted reservoir sampling, localsearch++, mini-batch k-means. Supports squared Euclidean, Jensen-Shannon, Kullback-Leibler, Bhattacharyya distances, applicable directly to counts. Faster than scikit-learn k-means++, clusters a 4-million cell dataset in minutes using less than 10 GiB RAM. Non-Euclidean distances (e.g., Bhattacharyya) can agree better with known cell type labels. [Code for experiments](https://github.com/dnbaker/minicore-experiments). <details>
+    <summary>Paper</summary>
+    Baker, Daniel N., Nathan Dyjack, Vladimir Braverman, Stephanie C. Hicks, and Ben Langmead. “minicore: Fast scRNA-Seq Clustering with Various Distances.” Preprint, bioRxiv, March 25, 2021. https://doi.org/10.1101/2021.03.24.436859.
 </details>
 
 - <a name="scvae">[scVAE](https://github.com/chgroenbech/scVAE)</a> - Variational autoencoder frameworks for modelling raw RNA-seq counts, denoising the data to improve biologically plausible grouping in scRNA-seq data. Improvement in Rand index. <details>
@@ -708,6 +979,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Baran, Yael, Akhiad Bercovich, Arnau Sebe-Pedros, et al. “MetaCell: Analysis of Single-Cell RNA-Seq Data Using k-NN Graph Partitions.” Genome Biology 20, no. 1 (2019): 206. https://doi.org/10.1186/s13059-019-1812-2.
 </details>
 
+- Self-assembling manifolds (SAM) - algorithm that amplifies gene expression differences and improves clustering. Description of the method, weighting scheme. Clustering comparison with Adjusted Rand index, network comparison with Network Average Clustering Coefficient (NACC, the average of the local clustering coefficient for each node of a graph). Compared with [Seurat](#seurat), [SIMLR](#simlr), [SC3](#sc3), PCA. <details>
+    <summary>Paper</summary>
+    Tarashansky, Alexander J., Yuan Xue, Pengyang Li, Stephen R. Quake, and Bo Wang. “Self-Assembling Manifolds in Single-Cell RNA Sequencing Data.” eLife 8 (2019): e48994. https://doi.org/10.7554/elife.48994.
+</details>
+
 - <a name="panoview">[PanoView](https://github.com/mhu10/scPanoView)</a> - scRNA-seq iterative clustering in an evolving 3D PCA space, Ordering Local Maximum by Convex hull (OLMC) to identify clusters of varying density. PCA on most variable genes, finding most optimal largest cluster within first 3 PCs, repeat PCA for the remaining cells etc. Tested on multiple simulated and experimental scRNA-seq datasets, compared with 9 methods, the Adjusted Rand Index as performance metric. <details>
     <summary>Paper</summary>
     Hu, Ming-Wen, Dong Won Kim, Sheng Liu, Donald J. Zack, Seth Blackshaw, and Jiang Qian. “PanoView: An Iterative Clustering Method for Single-Cell RNA Sequencing Data.” PLOS Computational Biology 15, no. 8 (2019): e1007040. https://doi.org/10.1371/journal.pcbi.1007040.
@@ -728,6 +1004,16 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Risso, Davide, Liam Purvis, Russell B. Fletcher, et al. “clusterExperiment and RSEC: A Bioconductor Package and Framework for Clustering of Single-Cell and Other Large Gene Expression Datasets.” PLOS Computational Biology 14, no. 9 (2018): e1006378. https://doi.org/10.1371/journal.pcbi.1006378.
 </details>
 
+- Comparison of 12 scRNA-seq clustering tools on medium-size 10X Genomics datasets. Adjusted Rand index, normalized mutual information, homogeneity score, stability by random sampling of samples or genes. [Seurat](#seurat) and Cell Ranger outperform other methods. <details>
+    <summary>Paper</summary>
+    Freytag, Saskia, Luyi Tian, Ingrid Lönnstedt, Milica Ng, and Melanie Bahlo. “Comparison of Clustering Tools in R for Medium-Sized 10x Genomics Single-Cell RNA-Sequencing Data.” F1000Research 7 (2018): 1297. https://doi.org/10.12688/f1000research.15809.1.
+</details>
+
+- TF-IDF-based methods for scRNA-seq clustering. Term Frequency - Inverse Document Frequency transformation of UMI counts (cells as documents, genes as words), used either to select informative genes or to binarize expression, followed by clustering (GMM, k-means, spherical k-means, hierarchical, greedy, Louvain). Compared with existing approaches ([Seurat](#seurat) and others) on simulated mixtures of FACS-sorted immune cells and pancreatic cells. TF-IDF binarization with Louvain clustering (cosine distance) performs best. [Datasets and Shiny app](http://cnv1.engr.uconn.edu:3838/SCA/) to calculate clustering accuracy. <details>
+    <summary>Paper</summary>
+    Moussa, Marmar, and Ion I. Măndoiu. “Single Cell RNA-Seq Data Clustering Using TF-IDF Based Methods.” BMC Genomics 19, no. S6 (2018): 569. https://doi.org/10.1186/s12864-018-4922-4.
+</details>
+
 - <a name="sc3">[SC3](https://bioconductor.org/packages/SC3/)</a> - single-cell clustering. Multiple clustering iterations, consensus matrix, then hierarchical clustering. Benchmarking against other methods. <details>
     <summary>Paper</summary>
     Kiselev, Vladimir Yu, Kristina Kirschner, Michael T. Schaub, et al. “SC3: Consensus Clustering of Single-Cell RNA-Seq Data.” Nature Methods 14, no. 5 (2017): 483–86. https://doi.org/10.1038/nmeth.4236.
@@ -736,6 +1022,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - <a name="simlr">[SIMLR](https://github.com/BatzoglouLabSU/SIMLR)</a> - scRNA-seq dimensionality reduction, clustering, and visualization based on multiple kernel-learned distance metric. Comparison with PCA, t-SNE, [ZIFA](#zifa). Seven datasets. R and Matlab implementation. <details>
     <summary>Paper</summary>
     Wang, Bo, Junjie Zhu, Emma Pierson, Daniele Ramazzotti, and Serafim Batzoglou. “Visualization and Analysis of Single-Cell RNA-Seq Data by Kernel-Based Similarity Learning.” Nature Methods 14, no. 4 (2017): 414–16. https://doi.org/10.1038/nmeth.4207.
+</details>
+
+- <a name="tcc-clustering">[Transcript-compatibility counts](https://github.com/govinda-kamath/clustering_on_transcript_compatibility_counts)</a> - clustering scRNA-seq cells on transcript-compatibility counts (TCCs, number of reads per equivalence class, i.e., reads compatible with the same set of transcripts) instead of gene or transcript quantification. TCCs obtained by pseudoalignment (kallisto), no read alignment or assay-specific read-generating model needed. Up to two orders of magnitude faster than previous approaches, with similar or improved accuracy. Demonstrated on mouse cortex and hippocampus (GSE60361) and human myoblast differentiation (GSE52529) data. <details>
+    <summary>Paper</summary>
+    Ntranos, Vasilis, Govinda M. Kamath, Jesse M. Zhang, Lior Pachter, and David N. Tse. “Fast and Accurate Single-Cell RNA-Seq Analysis by Clustering of Transcript-Compatibility Counts.” Genome Biology 17, no. 1 (2016): 112. https://doi.org/10.1186/s13059-016-0970-8.
 </details>
 
 - <a name="biscuit">[BISCUIT](https://github.com/sandhya212/BISCUIT_SingleCell_IMM_ICML_2016)</a> - a Bayesian clustering and normalization method. <details>
@@ -767,9 +1058,19 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Lange, Marius, Volker Bergen, Michal Klein, Manu Setty, Bernhard Reuter, Mostafa Bakhti, Heiko Lickert, et al. “CellRank for Directed Single-Cell Fate Mapping.” Nature Methods, January 13, 2022. https://doi.org/10.1038/s41592-021-01346-6.
 </details>
 
+- <a name="tumap">[tuMap](https://github.com/shenorrLab/tuMap/)</a> - an algorithm to align cancer sample scRNA-seq pseudotime trajectories to a healthy reference. Comparative framework for cancer sample dynamics and regulation. Input - single cells from the healthy and cancer samples ordered along two pseudotemporal axes, and a processed high-dimensional expression matrix of markers with an established relevance to the developmental process. <details>
+    <summary>Paper</summary>
+    Alpert, Ayelet, Ornit Nahman, Elina Starosvetsky, et al. “Alignment of Single-Cell Trajectories by tuMap Enables High-Resolution Quantitative Comparison of Cancer Samples.” Cell Systems 13, no. 1 (2022): 71-82.e8. https://doi.org/10.1016/j.cels.2021.09.003.
+</details>
+
 - <a name="tempora">[Tempora](https://github.com/BaderLab/Tempora)</a> - pseudotime reconstruction for scRNA-seq data, considering time series information. Matrix of scRNA-seq gene expression to clusters to pathways (single-cell enrichment), to graph (ARACNE), incorporate time scores, refine cell types. Outperforms [Monocle2](#monocle-2), [TSCAN](#tscan). <details>
     <summary>Paper</summary>
     Tran, Thinh N., and Gary D. Bader. “Tempora: Cell Trajectory Inference Using Time-Series Single-Cell RNA Sequencing Data.” PLOS Computational Biology 16, no. 9 (2020): e1008205. https://doi.org/10.1371/journal.pcbi.1008205.
+</details>
+
+- Review of temporal scRNA-seq analysis. Past events reconstruction (lineage tracing, molecular recording), future state extrapolation (RNA velocity, nascent RNA labeling), pseudotime and trajectory inference, clonal inference. <details>
+    <summary>Paper</summary>
+    Lederer, Alex R., and Gioele La Manno. “The Emergence and Promise of Single-Cell Temporal-Omics Approaches.” Current Opinion in Biotechnology 63 (2020): 70–78. https://doi.org/10.1016/j.copbio.2019.12.005.
 </details>
 
 - <a name="calista">[CALISTA](https://github.com/CABSEL/CALISTA)</a> - clustering, lineage reconstruction, transition gene identification, and cell pseudotime single cell transcriptional analysis. Analyses can be run together or separately. Uses a likelihood-based approach based on probabilistic models of stochastic gene transcriptional bursts and random technical dropout events, so all analyses are compatible with each other. Input - a matrix of normalized, batch-removed log(RPKM) or log(TPM) or scaled UMIs. Methods detail statistical methodology. Matlab and R version <details>
@@ -782,9 +1083,9 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Wolf, F. Alexander, Fiona K. Hamey, Mireya Plass, et al. “PAGA: Graph Abstraction Reconciles Clustering with Trajectory Inference Through a Topology Preserving Map of Single Cells.” Genome Biology 20, no. 1 (2019): 59. https://doi.org/10.1186/s13059-019-1663-x.
 </details>
 
-- <a name="stream">[STREAM](https://stream.pinellolab.partners.org/)</a> - trajectory analysis in both single-cell transcriptomic (scRNA-seq) and epigenomic (scATAC-seq) data. Ability to map new cells on reference trajectories. Exploration of cell type composition, relevant genes, TF binding dynamics. Modified Locally Linear Embedding (MLLE, on top PC components or variable genes) which preserves distances within local neighborhoods. Infers trajectories using Elastic Principal Graph implementation ([ElPiGraph](https://github.com/sysbio-curie/ElPiGraph.R)). Allows for setting root point. Compared (four metrics) with 10 trajectory inference methods out of over 50 ([Monocle2](#monocle-2), scTDA, [Wishbone](#wishbone), [TSCAN](#tscan), SLICER, [DPT](#dpt), GPFates, Mpath, [SCUBA](#scuba), [PHATE](#phate)), supplementary tables have methods details. For scATAC-seq, filter the data and focus on variable chromatin regions. [Bioconda](https://bioconda.github.io/recipes/stream/README.html) recipe, [Github](https://github.com/pinellolab/STREAM) - command-line, Jupyter notebook, Docker container. [Web version, visualization of published datasets](http://stream.pinellolab.org/). <details>
+- Review of pseudotime/trajectory inference methods for scRNA-seq. Basic concepts (Boxes). Reference to [dynverse](https://dynverse.org/) for methods comparison. Lineage trees, graph abstraction. Limitations, confounding factors and methods to account for them. <details>
     <summary>Paper</summary>
-    Chen, Huidong, Luca Albergante, Jonathan Y. Hsu, Caleb A. Lareau, Giosuè Lo Bosco, Jihong Guan, Shuigeng Zhou, et al. “Single-Cell Trajectories Reconstruction, Exploration and Mapping of Omics Data with STREAM.” Nature Communications 10, no. 1 (December 2019): 1903. https://doi.org/10.1038/s41467-019-09670-4.
+    Tritschler, Sophie, Maren Büttner, David S. Fischer, et al. “Concepts and Limitations for Learning Developmental Trajectories from Single Cell Genomics.” Development 146, no. 12 (2019): dev170506. https://doi.org/10.1242/dev.170506.
 </details>
 
 - <a name="slingshot">[Slingshot](https://github.com/kstreet13/slingshot)</a> - Inferring multiple developmental lineages from single-cell gene expression. Clustering by gene expression, then inferring cell lineage as an ordered set of clusters -minimum spanning tree through the clusters using Mahalanobis distance. Initial state and terminal state specification. Principal curves to draw a path through the gene expression space of each lineage. <details>
@@ -797,12 +1098,17 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Costa, Fabrizio, Dominic Grün, and Rolf Backofen. “GraphDDP: A Graph-Embedding Approach to Detect Differentiation Pathways in Single-Cell-Data Using Prior Class Knowledge.” Nature Communications 9, no. 1 (2018): 3685. https://doi.org/10.1038/s41467-018-05988-7.
 </details>
 
+- Review of single-cell transcriptomics applications to developmental processes and cell fate decisions. Plate- vs. droplet-based protocols, multi-omic assays (G&T-seq, M&T-seq). Analysis concepts: quality control, confounding factors, cell type identification, trajectories and pseudotime. Examples: cell-to-cell heterogeneity in embryonic stem cells and mouse embryos, developmental trajectories, allele-specific expression (X chromosome inactivation), lineage tracing (CRISPR/Cas9 barcode editing), spatial transcriptomics, perturbation screens. <details>
+    <summary>Paper</summary>
+    Griffiths, Jonathan A., Antonio Scialdone, and John C. Marioni. “Using Single-Cell Genomics to Understand Developmental Processes and Cell Fate Decisions.” Molecular Systems Biology 14, no. 4 (2018): e8046. https://doi.org/10.15252/msb.20178046.
+</details>
+
 - <a name="monocle-2">[Monocle 2](https://github.com/cole-trapnell-lab/monocle-release)</a> - Reversed graph embedding (DDRTree), finding low-dimensional mapping of differential genes while learning the graph in this reduced space. Allows for the selection of root. Compared with [Monocle](#monocle) 1, [Wishbone](#wishbone), Diffusion Pseudotime, SLICER. Code, https://github.com/cole-trapnell-lab/monocle-release, [analysis scripts](https://github.com/cole-trapnell-lab/monocle2-rge-paper). <details>
     <summary>Paper</summary>
     Qiu, Xiaojie, Qi Mao, Ying Tang, et al. “Reversed Graph Embedding Resolves Complex Single-Cell Trajectories.” Nature Methods 14, no. 10 (2017): 979–82. https://doi.org/10.1038/nmeth.4402.
 </details>
 
-- <a name="dpt">[DPT](https://theislab.github.io/destiny/)</a> - diffusion pseudotime, arrange cells in the pseudotemporal order. Random-walk-based distance that is computed based on Euclidean distance in the diffusion map space. Weighted nearest neighborhood of the data, probabilities of transitioning to each other cell using random walk, DPT is the Euclidean distance between the two vectors, stored in a transition matrix. Robust to noise and sparsity. Method compared with [Monocle](#monocle), [Wishbone](#wishbone), Wanderlust. <details>
+- <a name="dpt">[DPT](https://theislab.github.io/destiny/)</a> - diffusion pseudotime, arrange cells in the pseudotemporal order. Random-walk-based distance that is computed based on Euclidean distance in the diffusion map space. Weighted nearest neighborhood of the data, probabilities of transitioning to each other cell using random walk, DPT is the Euclidean distance between the two vectors, stored in a transition matrix. Robust to noise and sparsity. Method compared with [Monocle](#monocle), [Wishbone](#wishbone), [Wanderlust](#wanderlust). <details>
     <summary>Paper</summary>
     Haghverdi, Laleh, Maren Büttner, F. Alexander Wolf, Florian Buettner, and Fabian J. Theis. “Diffusion Pseudotime Robustly Reconstructs Lineage Branching.” Nature Methods 13, no. 10 (2016): 845–48. https://doi.org/10.1038/nmeth.3971.
 </details>
@@ -817,7 +1123,7 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Ji, Zhicheng, and Hongkai Ji. “TSCAN: Pseudo-Time Reconstruction and Evaluation in Single-Cell RNA-Seq Analysis.” Nucleic Acids Research 44, no. 13 (2016): e117. https://doi.org/10.1093/nar/gkw430.
 </details>
 
-- <a name="wishbone">[Wishbone](https://github.com/ManuSetty/wishbone)</a> - ordering scRNA-seq along bifurcating developmental trajectories. Nearest-neighbor graphs to capture developmental distances using shortest paths. Solves short-circuits by low-dimensional projection using diffusion maps. Waypoints as guides for building the trajectory. Detailed and comprehensive Methods description. Supersedes Wanderlust. Comparison with [SCUBA](#scuba), [Monocle](#monocle). <details>
+- <a name="wishbone">[Wishbone](https://github.com/ManuSetty/wishbone)</a> - ordering scRNA-seq along bifurcating developmental trajectories. Nearest-neighbor graphs to capture developmental distances using shortest paths. Solves short-circuits by low-dimensional projection using diffusion maps. Waypoints as guides for building the trajectory. Detailed and comprehensive Methods description. Supersedes [Wanderlust](#wanderlust). Comparison with [SCUBA](#scuba), [Monocle](#monocle). <details>
     <summary>Paper</summary>
     Setty, Manu, Michelle D. Tadmor, Shlomit Reich-Zeliger, et al. “Wishbone Identifies Bifurcating Developmental Trajectories from Single-Cell Data.” Nature Biotechnology 34, no. 6 (2016): 637–45. https://doi.org/10.1038/nbt.3569.
 </details>
@@ -830,6 +1136,16 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - <a name="monocle">[Monocle](https://cole-trapnell-lab.github.io/monocle-release/)</a> - Temporal ordering of single cell gene expression profiles. Independent Component Analysis to reduce dimensionality, Minimum Spanning Tree on the reduced representation and the longest path through it. <details>
     <summary>Paper</summary>
     Trapnell, Cole, Davide Cacchiarelli, Jonna Grimsby, et al. “The Dynamics and Regulators of Cell Fate Decisions Are Revealed by Pseudotemporal Ordering of Single Cells.” Nature Biotechnology 32, no. 4 (2014): 381–86. https://doi.org/10.1038/nbt.2859.
+</details>
+
+- <a name="wanderlust">Wanderlust</a> - graph-based trajectory detection, orders single cells along a one-dimensional, non-branching developmental trajectory. Starts from a user-defined "early cell". Shortest-path distances on kNN graphs, refined iteratively using random waypoint cells. Averaging over an ensemble of graphs removes short circuits. Tested on synthetic data and applied to mass cytometry (44 markers) of human bone marrow B cell lymphopoiesis. Trajectories are robust to parameters and consistent across individuals. Identifies early B cell progenitor subsets and coordination points of signaling rewiring. <details>
+    <summary>Paper</summary>
+    Bendall, Sean C., Kara L. Davis, El-ad David Amir, et al. “Single-Cell Trajectory Detection Uncovers Progression and Regulatory Coordination in Human B Cell Development.” Cell 157, no. 3 (2014): 714–25. https://doi.org/10.1016/j.cell.2014.04.005.
+</details>
+
+- <a name="stream">[STREAM](https://stream.pinellolab.partners.org/)</a> - trajectory analysis in both single-cell transcriptomic (scRNA-seq) and epigenomic (scATAC-seq) data. Ability to map new cells on reference trajectories. Exploration of cell type composition, relevant genes, TF binding dynamics. Modified Locally Linear Embedding (MLLE, on top PC components or variable genes) which preserves distances within local neighborhoods. Infers trajectories using Elastic Principal Graph implementation ([ElPiGraph](https://github.com/sysbio-curie/ElPiGraph.R)). Allows for setting root point. Compared (four metrics) with 10 trajectory inference methods out of over 50 ([Monocle2](#monocle-2), scTDA, [Wishbone](#wishbone), [TSCAN](#tscan), SLICER, [DPT](#dpt), GPFates, Mpath, [SCUBA](#scuba), [PHATE](#phate)), supplementary tables have methods details. For scATAC-seq, filter the data and focus on variable chromatin regions. [Bioconda](https://bioconda.github.io/recipes/stream/README.html) recipe, [Github](https://github.com/pinellolab/STREAM) - command-line, Jupyter notebook, Docker container. [Web version, visualization of published datasets](http://stream.pinellolab.org/). <details>
+    <summary>Paper</summary>
+    Chen, Huidong, Luca Albergante, Jonathan Y. Hsu, Caleb A. Lareau, Giosuè Lo Bosco, Jihong Guan, Shuigeng Zhou, et al. “Single-Cell Trajectories Reconstruction, Exploration and Mapping of Omics Data with STREAM.” Nature Communications 10, no. 1 (December 2019): 1903. https://doi.org/10.1038/s41467-019-09670-4.
 </details>
 
 - [single-cell-pseudotime](https://github.com/agitter/single-cell-pseudotime) - an overview of single-cell RNA-seq pseudotime estimation algorithms, comprehensive collection of links to software and accompanying papers, by Anthony Gitter
@@ -853,7 +1169,7 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Morabito, Samuel, Fairlie Reese, Negin Rahimzadeh, Emily Miyoshi, and Vivek Swarup. “hdWGCNA Identifies Co-Expression Networks in High-Dimensional Transcriptomics Data.” Cell Reports Methods 3, no. 6 (June 2023): 100498. https://doi.org/10.1016/j.crmeth.2023.100498.
 </details>
 
-- <a name="schumannet">[scHumanNet](https://github.com/netbiolab/scHumanNet)</a> - scRNA-seq reference-guided (HumanNet-XC) network analysis (SCINET algorithm). Data preprocessing using the ACTIONet package (imputation, transformation, normalization). Compared with five reference-free methods (rawPCC, [MetaCell](#metacell), [SAVER](#saver), GRNboost2, bigSCale2) and one reference-guided method (SCINET). Better defines cell type-specific genes, improves network properties. Differential network analysis. Visualization. Conda, R. <details>
+- <a name="schumannet">[scHumanNet](https://github.com/netbiolab/scHumanNet)</a> - scRNA-seq reference-guided (HumanNet-XC) network analysis ([SCINET](#scinet) algorithm). Data preprocessing using the ACTIONet package (imputation, transformation, normalization). Compared with five reference-free methods (rawPCC, [MetaCell](#metacell), [SAVER](#saver), GRNboost2, bigSCale2) and one reference-guided method (SCINET). Better defines cell type-specific genes, improves network properties. Differential network analysis. Visualization. Conda, R. <details>
     <summary>Paper</summary>
     Cha, Junha, Jiwon Yu, Jae-Won Cho, Martin Hemberg, and Insuk Lee. “scHumanNet: A Single-Cell Network Analysis Platform for the Study of Cell-Type Specificity of Disease Genes.” Nucleic Acids Research 51, no. 2 (2023): e8. https://doi.org/10.1093/nar/gkac1042.
 </details>
@@ -866,6 +1182,16 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 - <a name="pyscenic">[pySCENIC, Python fast implementation of single-cell network reconstruction, detailed computational protocol](https://github.com/aertslab/SCENICprotocol)</a>. `loom` format for scRNA-seq data, minimal filtering, network inference, module generation, motif enrichment, interactive visualization via [SCope](#scope). Docker/Singularity images available. Nextflow implementation. <details>
     <summary>Paper</summary>
     Van de Sande, Bram, Christopher Flerin, Kristofer Davie, et al. “A Scalable SCENIC Workflow for Single-Cell Gene Regulatory Network Analysis.” Nature Protocols 15, no. 7 (2020): 2247–76. https://doi.org/10.1038/s41596-020-0336-2.
+</details>
+
+- <a name="scinet">[SCINET](https://github.com/shmohammadi86/SCINET)</a> - reconstructing scRNA-seq networks by integrating a global reference interactome (PCNet, integrating 21 network databases and keeping interactions supported by at least two). Data preprocessing: imputation (regression-based), a rank-based inverse normal transformation to make expression levels of different genes comparable, inferring gene interaction likelihood, a subsampling scheme to infer cell population-specific interactions. Applied to snRNA-seq human prefrontal cortex data and scRNA-seq blood cell data. <details>
+    <summary>Paper</summary>
+    Mohammadi, Shahin, Jose Davila-Velderrain, and Manolis Kellis. “Reconstruction of Cell-Type-Specific Interactomes at Single-Cell Resolution.” Cell Systems 9, no. 6 (2019): 559-568.e4. https://doi.org/10.1016/j.cels.2019.10.007.
+</details>
+
+- Benchmarking of 17 association metrics for scRNA-seq (described in Supplementary Note). Functional coherence of gene coexpression networks and other networks. Measures of proportionality (related to the variance of the ratio between log-transformed gene expression vectors) perform best overall. [Code](https://github.com/skinnider/SCT-MoA), [dismay](https://github.com/skinnider/dismay) R package. <details>
+    <summary>Paper</summary>
+    Skinnider, Michael A., Jordan W. Squair, and Leonard J. Foster. “Evaluating Measures of Association for Single-Cell Transcriptomics.” Nature Methods 16, no. 5 (2019): 381–86. https://doi.org/10.1038/s41592-019-0372-4.
 </details>
 
 - <a name="scenic">[SCENIC](https://github.com/aertslab/SCENIC)</a> - single-cell network reconstruction and cell-state identification. Three modules: 1) [GENIE3](https://github.com/aertslab/GENIE3) - connect co-expressed genes and TFs using random forest regression; 2) RcisTarget - Refine them using cis-motif enrichment; 3) [AUCell](https://github.com/aertslab/AUCell) - assign activity scores for each network in each cell type. The R implementation of GENIE3 does not scale well with larger datasets; use arboreto instead, which is a much faster Python implementation. <details>
@@ -935,14 +1261,29 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Schefzik, Roman, Julian Flesch, and Angela Goncalves. “Fast Identification of Differential Distributions in Single-Cell RNA-Sequencing Data with waddR.” Bioinformatics 37, no. 19 (2021): 3204–11. https://doi.org/10.1093/bioinformatics/btab226.
 </details>
 
+- <a name="muscat">[muscat](https://github.com/HelenaLC/muscat)</a> - differential state (DS) analysis of multi-sample, multi-condition scRNA-seq data, detecting condition-specific expression changes within cell subpopulations. Flexible reference-anchored simulation framework (negative binomial; differential mean, proportion, modality). Benchmarking of 15 DS methods: pseudobulk aggregation (edgeR, limma-voom, limma-trend), cell-level mixed models, Anderson-Darling tests, [scDD](#scdd), [MAST](#mast). Aggregation-based methods are fast and show stable high performance. Mixed models perform similarly but are much slower. Methods comparing full distributions perform poorly. About 100 cells per subpopulation per sample suffice for aggregation methods. Applied to cortex of lipopolysaccharide-treated mice. R package. <details>
+    <summary>Paper</summary>
+    Crowell, Helena L., Charlotte Soneson, Pierre-Luc Germain, et al. “Muscat Detects Subpopulation-Specific State Transitions from Multi-Sample Multi-Condition Single-Cell Transcriptomics Data.” Nature Communications 11, no. 1 (2020): 6077. https://doi.org/10.1038/s41467-020-19894-4.
+</details>
+
 - <a name="singlecellhaystack">[singleCellHaystack](https://cran.r-project.org/web/packages/singleCellHaystack/index.html)</a> - prediction of differentially expressed genes in scRNA-seq data in a multi-dimensional space, without explicit clustering. Grid in a multi-dimensional space, estimation of a reference distribution, comparing gene distribution at each grid point vs. reference using Kullback-Leibler divergence. Permutation to estimate significance. Compared with [DEsingle](#desingle), EMDomics, [scDD](#scdd), edgeR, [Monocle2](#monocle-2), [Seurat](#seurat) on synthetic ([Splatter](#splatter)) and experimental scRNA-seq data ([Tabula Muris](#tabula-muris)), including spatial transcriptomics. Input - binarized expression matrix. Very fast. An R package, [GitHub](https://github.com/alexisvdb/singleCellHaystack). <details>
     <summary>Paper</summary>
     Vandenbon, Alexis, and Diego Diez. “A Clustering-Independent Method for Finding Differentially Expressed Genes in Single-Cell Transcriptome Data.” Nature Communications 11, no. 1 (2020): 4318. https://doi.org/10.1038/s41467-020-17900-3.
 </details>
 
+- Logistic regression for scRNA-seq differential analysis. For each gene, predicts cell group labels from transcript quantifications, unifying differential gene expression and differential transcript usage testing, including isoform switching. For 3'-end data, uses transcript compatibility counts (TCCs) from pseudoalignment, a quantification-free analysis (detects CD45 isoform differences in 10x T cell data). Outperforms other scRNA-seq differential expression methods in simulations (compared with [Monocle](#monocle), DESeq2, [MAST](#mast), [SCDE](#scde)). Applied to myoblast differentiation, embryonic, and PBMC data. [Code to reproduce analyses](https://github.com/pachterlab/NYMP_2018). <details>
+    <summary>Paper</summary>
+    Ntranos, Vasilis, Lynn Yi, Páll Melsted, and Lior Pachter. “A Discriminative Learning Approach to Differential Expression Analysis for Single-Cell RNA-Seq.” Nature Methods 16, no. 2 (2019): 163–66. https://doi.org/10.1038/s41592-018-0303-9.
+</details>
+
 - <a name="desingle">[DEsingle](https://bioconductor.org/packages/DEsingle/)</a> - an R package for detecting three types of differentially expressed genes in scRNA-seq data. Using Zero Inflated Negative Binomial distribution to distinguish true zeros from dropouts. Differential expression status (difference in the proportion of real zeros), DE abundance (typical DE without proportion of zeros change), DE general (both DE and proportion of zeros change). The majority of information is in [supplementary material](https://academic.oup.com/bioinformatics/article/34/18/3223/4983067#supplementary-data). <details>
     <summary>Paper</summary>
     Miao, Zhun, Ke Deng, Xiaowo Wang, and Xuegong Zhang. “DEsingle for Detecting Three Types of Differential Expression in Single-Cell RNA-Seq Data.” Bioinformatics 34, no. 18 (2018): 3223–24. https://doi.org/10.1093/bioinformatics/bty332.
+</details>
+
+- Comparison of methods for scRNA-seq differential expression analysis: [MAST](#mast), [SCDE](#scde), [Monocle](#monocle), D3E, and bulk DESeq and edgeR. scRNA-seq challenges. Description of each method. [scDD](#scdd) R package to generate simulated data. No method is perfect. Bulk methods (DESeq and edgeR) perform comparably. <details>
+    <summary>Paper</summary>
+    Dal Molin, Alessandra, Giacomo Baruzzo, and Barbara Di Camillo. “Single-Cell RNA-Sequencing: Assessment of Differential Expression Analysis Methods.” Frontiers in Genetics 8 (2017): 62. https://doi.org/10.3389/fgene.2017.00062.
 </details>
 
 - <a name="scdd">[scDD](https://github.com/kdkorthauer/scDD)</a> R package to identify differentially expressed genes in single cell RNA-seq data. Accounts for unobserved data. Four types of differential expression (DE, DP, DM, DB, see paper). <details>
@@ -960,6 +1301,11 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Kharchenko, Peter V., Lev Silberstein, and David T. Scadden. “Bayesian Approach to Single-Cell Differential Expression Analysis.” Nature Methods 11, no. 7 (2014): 740–42. https://doi.org/10.1038/nmeth.2967.
 </details>
 
+- <a name="samstrt">[SAMstrt](https://github.com/shka/R-SAMstrt)</a> - R package for spike-in-based normalization and differential expression in single-cell transcriptomes. Extension of SAMseq (Poisson resampling, nonparametric statistics), with sequencing depth estimated from spike-ins, assuming equal spike-in molecules per cell. Accounts for differences in total transcript counts between cells. Estimates transcripts per cell from the initial spike-in concentration. Input - read count matrix including spike-in rows. Demonstrated on STRT data from mouse embryonic stem cells and fibroblasts, compared with SAMseq. Does not correct for gene length or GC-content bias. <details>
+    <summary>Paper</summary>
+    Katayama, Shintaro, Virpi Töhönen, Sten Linnarsson, and Juha Kere. “SAMstrt: Statistical Test for Differential Expression in Single-Cell Transcriptome with Spike-in Normalization.” Bioinformatics 29, no. 22 (2013): 2943–45. https://doi.org/10.1093/bioinformatics/btt511.
+</details>
+
 ### Differential abundance
 
 - <a name="milo">[Milo](https://github.com/MarioniLab/miloR)</a> - an R package for differential abundance testing on scRNA-seq data between two groups or multiple conditions. Building a graph on the first 40 components of PCA, defining neighborhoods using a graph sampling algorithm. Each neighborhood (partially overlapping, in contrast to discrete clustering) contains cells from different conditions - differential abundance is tested using a negative binomial GLM. Tested on simulated datasets (dyntoy), a time course of mouse thymic epithelial cells development, liver cirrhosis analysis. Replicated datasets needed, batch corrected. Competitors: [DA-seq](https://github.com/KlugerLab/DAseq), [Cydar](https://bioconductor.org/packages/cydar/). [Code to reproduce results for the paper](https://github.com/MarioniLab/milo_analysis_2020). <details>
@@ -974,9 +1320,19 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
     Fan, Chuiqin, Fuyi Chen, Yuanguo Chen, et al. “irGSEA: The Integration of Single-Cell Rank-Based Gene Set Enrichment Analysis.” Briefings in Bioinformatics 25, no. 4 (2024): bbae243. https://doi.org/10.1093/bib/bbae243.
 </details>
 
+- <a name="two-sigma-g">[TWO-SIGMA-G](https://github.com/edvanburen/twosigma)</a> - competitive gene set testing for scRNA-seq. Gene-level statistics from TWO-SIGMA (mixed-effects zero-inflated negative binomial regression; handles covariates, within-sample cell-cell correlation). Set-level Wilcoxon rank-sum test adjusted for inter-gene correlation, estimated from model residuals. Reports directionality (up/down). In simulations, preserves type-I error and has higher power than CAMERA, [MAST](#mast), iDEA, PAGE. Applied to HIV-infected humanized mouse and human Alzheimer's disease brain data. Part of the twosigma R package (twosigmag function). <details>
+    <summary>Paper</summary>
+    Van Buren, Eric, Ming Hu, Liang Cheng, et al. “TWO-SIGMA-G: A New Competitive Gene Set Testing Framework for scRNA-Seq Data Accounting for Inter-Gene and Cell–Cell Correlation.” Briefings in Bioinformatics 23, no. 3 (2022): bbac084. https://doi.org/10.1093/bib/bbac084.
+</details>
+
 - <a name="hotspot">[Hotspot](https://github.com/YosefLab/Hotspot)</a> - a Python package for gene module identification in scRNA-seq data. Graph-based procedure, informative modules from co-variable genes in groups of cells (biological proximity, local autocorrelation within a KNN similarity graph, can be defined using multiple metrics, including spatial). Three steps: compute a similarity map, select informative genes exhibiting non-random variation within the similarity map, group these genes into modules. Benchmarked against WGCRNA and GRNBoost. <details>
     <summary>Paper</summary>
     DeTomaso, David, and Nir Yosef. “Hotspot Identifies Informative Gene Modules across Modalities of Single-Cell Genomics.” Cell Systems 12, no. 5 (May 2021): 446-456.e9. https://doi.org/10.1016/j.cels.2021.04.005.
+</details>
+
+- <a name="evasc">[EVAsc](https://github.com/edavis71/scEVA)</a> - Expression Variation Analysis in Single Cells, differential variation of expression in gene sets for scRNA-seq between experimental conditions. Kendall-Tau dissimilarity to detect dysregulated genes, then pathways. <details>
+    <summary>Paper</summary>
+    Davis-Marcisak, Emily F., Thomas D. Sherman, Pranay Orugunta, et al. “Differential Variation Analysis Enables Detection of Tumor Heterogeneity Using Single-Cell RNA-Sequencing Data.” Cancer Research 79, no. 19 (2019): 5102–12. https://doi.org/10.1158/0008-5472.can-18-3882.
 </details>
 
 ### CNV
@@ -1013,6 +1369,28 @@ Single-cell RNA-seq related tools and genomics data analysis resources. Tools ar
 
 - <a name="infercnv">[infercnv](https://github.com/broadinstitute/infercnv)</a> - Inferring copy number alterations from tumor single cell RNA-Seq data, as compared with a set of reference normal cells. Positional expression intensity comparison. [Documentation](https://github.com/broadinstitute/inferCNV/wiki).
 
+### SNV
+
+- Allele-specific expression of SNVs from 10X scRNA-seq data. Feasibility of calling SNVs from the 3'-based library preparation. Filtering by expressed genes, minimum number of reads (3, 5, 10). GATK, SeattleSeq for annotation. <details>
+    <summary>Paper</summary>
+    Prashant, N. M., Hongyu Liu, Pavlos Bousounis, et al. “Estimating the Allele-Specific Expression of SNVs From 10× Genomics Single-Cell RNA-Sequencing Data.” Genes 11, no. 3 (2020): 240. https://doi.org/10.3390/genes11030240.
+</details>
+
+- Benchmarking of 7 SNV calling tools (SAMtools, GATK, CTAT, FreeBayes, MuTect2, Strelka2, VarScan2) on simulated and real scRNA-seq data (SMART-seq2, 10x). Performance depends on read depth, variant allele frequency, genomic context. SAMtools is the most sensitive, especially with few reads or low allele frequency, but less specific in introns and high-identity regions. Strelka2 is consistently good with sufficient reads, FreeBayes with high allele frequencies, CTAT handles FASTQ input. Much lower sensitivity on 10x data, where FreeBayes is the most sensitive but less precise. [Code](https://github.com/fenglin0/benchmarking_variant_callers). <details>
+    <summary>Paper</summary>
+    Liu, Fenglin, Yuanyuan Zhang, Lei Zhang, et al. “Systematic Comparative Analysis of Single-Nucleotide Variant Detection Methods from Single-Cell RNA Sequencing Data.” Genome Biology 20, no. 1 (2019): 242. https://doi.org/10.1186/s13059-019-1863-4.
+</details>
+
+- <a name="varclust">[VarClust](https://github.com/fasterius/VarClust)</a> - clustering of single cells by single nucleotide variants called from scRNA-seq data. STAR 2-pass alignment, GATK RNA-seq Best Practices variant calling, snpEff annotation. Genotype-centric pairwise similarity score, hierarchical clustering. Excluding low-impact and dbSNP variants improves clustering. Applied to breast cancer and glioblastoma datasets. Variant-based subpopulations agree with expression-based cell types. Lymph node metastases are less heterogeneous than primary tumors. Neoplastic clusters carry more variable genotypes in driver genes. Complements gene expression analysis of tumor heterogeneity. Python package. <details>
+    <summary>Paper</summary>
+    Fasterius, Erik, Mathias Uhlén, and Cristina Al-Khalili Szigyarto. “Single-Cell RNA-Seq Variant Analysis for Exploration of Genetic Heterogeneity in Cancer.” Scientific Reports 9, no. 1 (2019): 9524. https://doi.org/10.1038/s41598-019-45934-1.
+</details>
+
+- <a name="ssrge">[SSrGE](https://github.com/lanagarmire/SSrGE)</a> - identifying subpopulations and linking genotype to phenotype using single nucleotide variants (SNVs) called from scRNA-seq reads (GATK). LASSO regression of gene expression on SNVs (optionally CNVs) selects effective expressed SNVs (eeSNVs). Five cancer scRNA-seq datasets; clustering (PCA or factor analysis with k-means or agglomerative clustering, [SIMLR](#simlr)) evaluated by adjusted mutual information, ARI, V-measure. eeSNVs separate subpopulations better than gene expression. Bipartite cell-eeSNV graphs for visualization; ranking of eeSNVs and genes (HLA genes top-ranked). Also integrates DNA methylation-derived SNVs with scRNA-seq from the same cells. <details>
+    <summary>Paper</summary>
+    Poirion, Olivier, Xun Zhu, Travers Ching, and Lana X. Garmire. “Using Single Nucleotide Variations in Single-Cell RNA-Seq to Identify Subpopulations and Genotype-Phenotype Linkage.” Nature Communications 9, no. 1 (2018): 4892. https://doi.org/10.1038/s41467-018-07170-5.
+</details>
+
 ### Splicing
 
 - <a name="sicilian">[SICILIAN](https://github.com/salzmanlab/SICILIAN)</a> (SIngle Cell precIse spLice estImAtioN) - splice junction from bulk and scRNA-seq data. Deconvolves biochemical and computational noise, uses generalized linear modeling with various read mapping features as predictors. Input: a BAM file from a splice-aware aligner (e.g., STAR). Three steps: (1) assign a statistical score to each junctional read’s alignment to quantify the likelihood that the read alignment is truly from RNA expression; (2) aggregate read scores to summarize the likelihood that a given junction is a true positive; and (3) report single-cell resolved junction expression quantification, corrected for multiple hypotheses testing. Higher accuracy on simulated data, improves concordance between matched scRNA-seq and bulk datasets, biological replicates. Python and R implementation. <details>
@@ -1034,6 +1412,11 @@ See [Isoforms, Transposable elements](https://github.com/mdozmorov/RNA-seq_notes
 - <a name="archmap">[ArchMap](https://www.archmap.bio/#/)</a> - web tool for reference-based annotation and analysis of single-cell datasets. References: Brain, Lung, Immune, Heart, custom support (h5ad format). The scArches query mapping method, other Python tools [scVI](#scvi), scANVI, scPoli. [CellxGene](#cellxgene) plug-in for post-mapping visualization and marker gene identification. Input: rds or h5ad formats. 200K cells limitation but allows for merging the results. Analysis on the secured cloud. Alternatives: [scGPT Hub](https://d2mbe4tl4t5k5v.cloudfront.net/), [CellTypist](https://www.celltypist.org/). [GitHub](https://github.com/theislab/archmap). <details>
     <summary>Paper</summary>
     Lotfollahi, Mohammad, Chelsea Bright, Ronald Skorobogat, et al. “ArchMap Is a Web-Based Platform for Reference-Based Analysis of Single-Cell Datasets.” Nature Genetics 58, no. 10 (2026): 2469–73. https://doi.org/10.1038/s41588-026-02756-y.
+</details>
+
+- <a name="pan-human-azimuth">[Pan-human Azimuth](https://github.com/satijalab/panhumanpy)</a> - human cell type annotation (identity and confidence score, also tissue of origin), 8-level hierarchies (Unknown available). Supervised neural network (embedding module 128 dimensions, hierarchically organized classification modules, focal loss suitable for class imbalance), trained on 23 tissues and more than 27 million cells. Outperforms [scGPT](#scgpt), [SCimilarity](#scimilarity), scBaseCamp. Applicable to spatial transcriptomics. Cloud, R, and Python [panhumanpy](https://pypi.org/project/panhumanpy/) interface. <details>
+    <summary>Paper</summary>
+    Sarkar, Sourav, Zhuoyan Li, Gesmira Molla, et al. “Organism-Scale Annotation with Pan-Human Azimuth.” Preprint, bioRxiv, July 21, 2026. https://doi.org/10.64898/2026.07.16.738997.
 </details>
 
 - <a name="mllmcelltype">[mLLMCelltype](https://github.com/cafferychen777/mLLMCelltype)</a> - An iterative multi-LLM consensus framework for cell type annotation in single-cell RNA sequencing data. By leveraging multiple large language models (GPT, Claude, Gemini, Qwen), it significantly improves annotation accuracy while providing transparent uncertainty quantification. Features include structured deliberation process, hallucination reduction through cross-model evaluation, robust performance with imperfect marker gene lists, and seamless integration with [Scanpy](#scanpy)/Seurat workflows. Available in both R and Python implementations. <details>
@@ -1061,7 +1444,7 @@ See [Isoforms, Transposable elements](https://github.com/mdozmorov/RNA-seq_notes
     Zheng, Shijie C., Genevieve Stein-O’Brien, Jonathan J. Augustin, et al. “Universal Prediction of Cell-Cycle Position Using Transfer Learning.” Genome Biology 23, no. 1 (2022): 41. https://doi.org/10.1186/s13059-021-02581-y.
 </details>
 
-- <a name="igrabski-scrnaseq-cell-type">[igrabski/scRNAseq-cell-type](https://github.com/igrabski/scRNAseq-cell-type)</a> - A statistical approach for cell type annotation from scRNA-seq data. Considers all genes, uses a latent variable model to define cell-type-specific barcodes and probabilistically annotates cell type identity, while accounting for batch effects. Methods, modeling gene-specific distribution using off-low, off-high, on states from scRNA expression bimodal distribution. Train the model using reference data from the [PanglaoDB](#panglaodb) https://panglaodb.se/, tested the method on the PBMC, colon, and brain scRNA-seq datasets. Clustering methods tend to overcluster, marker genes are unreliable due to sparsity. Outperforms scmap, CaSTLe, [SingleR](#singler), [Garnett](#garnett), [CellAssign](#cellassign). [R code](https://github.com/igrabski/scRNAseq-cell-type), [Tweet](https://twitter.com/rafalab/status/1341771349254135808?s=20). <details>
+- <a name="igrabski-scrnaseq-cell-type">[igrabski/scRNAseq-cell-type](https://github.com/igrabski/scRNAseq-cell-type)</a> - A statistical approach for cell type annotation from scRNA-seq data. Considers all genes, uses a latent variable model to define cell-type-specific barcodes and probabilistically annotates cell type identity, while accounting for batch effects. Methods, modeling gene-specific distribution using off-low, off-high, on states from scRNA expression bimodal distribution. Train the model using reference data from the [PanglaoDB](#panglaodb) https://panglaodb.se/, tested the method on the PBMC, colon, and brain scRNA-seq datasets. Clustering methods tend to overcluster, marker genes are unreliable due to sparsity. Outperforms [scmap](#scmap), CaSTLe, [SingleR](#singler), [Garnett](#garnett), [CellAssign](#cellassign). [R code](https://github.com/igrabski/scRNAseq-cell-type), [Tweet](https://twitter.com/rafalab/status/1341771349254135808?s=20). <details>
     <summary>Paper</summary>
     Grabski, Isabella N., and Rafael A. Irizarry. “A Probabilistic Gene Expression Barcode for Annotation of Cell Types from Single-Cell RNA-Seq Data.” Biostatistics 23, no. 4 (2022): 1150–64. https://doi.org/10.1093/biostatistics/kxac021.
 </details>
@@ -1116,7 +1499,7 @@ See [Isoforms, Transposable elements](https://github.com/mdozmorov/RNA-seq_notes
     DeTomaso, David, Matthew G. Jones, Meena Subramaniam, Tal Ashuach, Chun J. Ye, and Nir Yosef. “Functional Interpretation of Single Cell Similarity Maps.” Nature Communications 10, no. 1 (2019): 4376. https://doi.org/10.1038/s41467-019-12235-0.
 </details>
 
-- <a name="singlecellnet">[SingleCellNet](http://github.com/pcahan1/singleCellNet/)</a> - quantitative cell type annotation. Top-scoring pair transformation to match query and reference datasets. Compared with SCMAP, binary cell type classifier based on correlation. Benchmarked on 12 scRNA-seq datasets, provided in the GitHub repo, http://github.com/pcahan1/singleCellNet/. [Blog post](https://www.rna-seqblog.com/singlecellnet-a-computational-tool-to-classify-single-cell-rna-seq-data-across-platforms-and-across-species/). <details>
+- <a name="singlecellnet">[SingleCellNet](http://github.com/pcahan1/singleCellNet/)</a> - quantitative cell type annotation. Top-scoring pair transformation to match query and reference datasets. Compared with [SCMAP](#scmap), binary cell type classifier based on correlation. Benchmarked on 12 scRNA-seq datasets, provided in the GitHub repo, http://github.com/pcahan1/singleCellNet/. [Blog post](https://www.rna-seqblog.com/singlecellnet-a-computational-tool-to-classify-single-cell-rna-seq-data-across-platforms-and-across-species/). <details>
     <summary>Paper</summary>
     Tan, Yuqi, and Patrick Cahan. “SingleCellNet: A Computational Tool to Classify Single Cell RNA-Seq Data Across Platforms and Across Species.” Cell Systems 9, no. 2 (2019): 207-213.e2. https://doi.org/10.1016/j.cels.2019.06.004.
 </details>
@@ -1136,6 +1519,11 @@ See [Isoforms, Transposable elements](https://github.com/mdozmorov/RNA-seq_notes
     Aran, Dvir, Agnieszka P. Looney, Leqian Liu, et al. “Reference-Based Analysis of Lung Single-Cell Sequencing Reveals a Transitional Profibrotic Macrophage.” Nature Immunology 20, no. 2 (2019): 163–72. https://doi.org/10.1038/s41590-018-0276-y.
 </details>
 
+- <a name="scmap">[scmap](http://bioconductor.org/packages/scmap)</a> - projecting cells from an scRNA-seq dataset onto cell types (scmap-cluster, cluster centroids) or individual cells (scmap-cell, approximate kNN with product quantizer) of a reference. Dropout-based feature selection (M3Drop-like, 500 features recommended). Cosine similarity, Pearson and Spearman correlations; dissimilar cells labeled unassigned. Compared with random forest and SVM classifiers: much faster reference indexing, fewer false assignments than SVM. Multiple references can be combined. R/Bioconductor package, [web version](http://www.sanger.ac.uk/science/tools/scmap). <details>
+    <summary>Paper</summary>
+    Kiselev, Vladimir Yu, Andrew Yiu, and Martin Hemberg. “scmap: Projection of Single-Cell RNA-Seq Data Across Data Sets.” Nature Methods 15, no. 5 (2018): 359–62. https://doi.org/10.1038/nmeth.4644.
+</details>
+
 ### Cell annotation
 
 - Benchmarking study of 41 computational methods for marker gene selection in scRNA-seq data. 10 experimental and over 170 simulated datasets ([splatter](#splatter) R package). [CellMarker](#cellmarker) and [PanglaoDB](#panglaodb) marker gene set databases, [Supplementary tables S1-S4](https://www.biorxiv.org/content/10.1101/2022.05.09.490241v1.supplementary-material) - expert-annotated marker gene sets pbmc3k immune cells, Lawlor pancreatic cells, Zeisel brain cells, Smart-seq3 immune cells, [CSV](data/Pullin_McCarthy_2022.csv). Poor overlap among methods. Wilcoxon test performs best, Student t-test (not Welch) and logistic regression also OK. [Scripts](https://gitlab.svi.edu.au/biocellgen-public/mage_2020_marker-gene-benchmarking/) wrapped in a Snakemake pipeline. <details>
@@ -1148,6 +1536,11 @@ See [Isoforms, Transposable elements](https://github.com/mdozmorov/RNA-seq_notes
     Quan, Fei, Xin Liang, Mingjiang Cheng, et al. “Annotation of Cell Types (ACT): A Convenient Web Server for Cell Type Annotation.” Genome Medicine 15, no. 1 (2023): 91. https://doi.org/10.1186/s13073-023-01249-5.
 </details>
 
+- Benchmarking of 10 R packages for cell type annotation of scRNA-seq data ([Seurat](#seurat), [scmap](#scmap), [SingleR](#singler), CHETAH, [SingleCellNet](#singlecellnet), scID, [Garnett](#garnett), [SCINA](#scina), and two methods repurposed from DNA methylation deconvolution, CP and RPC). Public and simulated ([Splatter](#splatter)) datasets, intra- and inter-dataset prediction, gene filtering, similar cell types, rare and unknown populations. Seurat is best at annotating major cell types, followed by SingleR. Seurat, SingleR, and CP are robust to down-sampling. Seurat is weaker on rare and highly similar cell types, where SingleR and CP are better. SingleCellNet and CP are fast and memory efficient among top performers. [Code and data](https://github.com/qianhuiSenn/scRNA_cell_deconv_benchmark). <details>
+    <summary>Paper</summary>
+    Huang, Qianhui, Yu Liu, Yuheng Du, and Lana X. Garmire. “Evaluation of Cell Type Annotation R Packages on Single-Cell RNA-Seq Data.” Genomics, Proteomics & Bioinformatics 19, no. 2 (2021): 267–81. https://doi.org/10.1016/j.gpb.2020.07.004.
+</details>
+
 - <a name="scgenefit">[scGeneFit](https://github.com/solevillar/scGeneFit)</a> - selection of hierarchical gene markers, contrasted with one-vs-all gene selection. MATLAB implementation. <details>
     <summary>Paper</summary>
     Dumitrascu, Bianca, Soledad Villar, Dustin G. Mixon, and Barbara E. Engelhardt. “Optimal Marker Gene Selection for Cell Type Discrimination in Single Cell Analyses.” Nature Communications 12, no. 1 (2021): 1186. https://doi.org/10.1038/s41467-021-21453-4.
@@ -1156,6 +1549,11 @@ See [Isoforms, Transposable elements](https://github.com/mdozmorov/RNA-seq_notes
 - <a name="ucell">[UCell](https://github.com/carmonalab/UCell)</a> - an R package for gene signature enrichment in scRNA-seq data based on the Mann-Whitney U statistics. Integrates with the [Seurat](#seurat) pipeline. Annotates each cell with signature enrichments. Requires gene lists as signature definitions. <details>
     <summary>Paper</summary>
     Andreatta, Massimo, and Santiago J. Carmona. “UCell: Robust and Scalable Single-Cell Gene Signature Scoring.” Computational and Structural Biotechnology Journal 19 (2021): 3796–98. https://doi.org/10.1016/j.csbj.2021.06.043.
+</details>
+
+- Benchmarking of 22 automatic cell identification methods (scRNA-seq-specific and general-purpose classifiers) on 27 datasets. Within- and across-dataset evaluation (median F1-score, percentage of unclassified cells, computation time). Sensitivity to input features, number of cells, and annotation levels. Most classifiers perform well, with lower accuracy for overlapping or deeply annotated populations. General-purpose SVM (with or without rejection option) is best overall. Prior knowledge (marker genes) does not improve performance. [Code and Snakemake workflow](https://github.com/tabdelaal/scRNAseq_Benchmark). <details>
+    <summary>Paper</summary>
+    Abdelaal, Tamim, Lieke Michielsen, Davy Cats, et al. “A Comparison of Automatic Cell Identification Methods for Single-Cell RNA Sequencing Data.” Genome Biology 20, no. 1 (2019): 194. https://doi.org/10.1186/s13059-019-1795-z.
 </details>
 
 - <a name="scmatch">[scMatch](https://github.com/asrhou/scMatch)</a> - Python tool for annotating scRNA-seq cells by their closest match (Spearman, Pearson correlation) in large reference datasets (FANTOM5, [SingleR](#singler), Xena Cancer browser). <details>
@@ -1207,6 +1605,11 @@ See [Immuno_notes, immune-markers](https://github.com/mdozmorov/Immuno_notes#imm
 - <a name="lace">[LACE](https://github.com/BIMIB-DISCo/LACE)</a> - R package for Longitudinal Analysis of Cancer Evolution using mutations called from scRNA-seq data. Input - binary matrix with 1 indicating somatic variants, called using GATK. Boolean matrix factorization solved via exhaustive search or via MCMC. Output - the maximum likelihood clonal tree describing the longitudinal evolution of a tumor. Compared with CALDER, [SCITE](#scite), TRaIT. <details>
     <summary>Paper</summary>
     Ramazzotti, Daniele, Fabrizio Angaroni, Davide Maspero, et al. “LACE: Inference of Cancer Evolution Models from Longitudinal Single-Cell Sequencing Data.” Journal of Computational Science 58 (2022): 101523. https://doi.org/10.1016/j.jocs.2021.101523.
+</details>
+
+- Single-cell lineage-tracing technology to study the routes and drivers of metastasis. Cas9 cuts a defined genomic locus resulting in a stable indel allele; as cells divide, they accrue more indels at additional sites that are used to resolve phylogenies of individual cells. Engineered A549 cells (A549-LT) contain luciferase for live imaging, Cas9 for generating heritable indels, 10 uniquely barcoded copies of the target site to record lineage information, sgRNAs to direct Cas9 to target sites. Embedded in Matrigel, implanted in lungs of immunodeficient mice. Out of 5000 cells, 2100 clones can be distinguished, only about 100 engrafted. Investigation of metastatic drivers, heterogeneity. Phylogenies reconstructed using [Cassiopeia](https://yoseflab.github.io/software/cassiopeia/). [Supplementary material](https://doi.org/10.1126/science.abc1944) - tables of metastasis-associated genes identified in the four mouse experiments, including positive and negative metastatic gene signatures. <details>
+    <summary>Paper</summary>
+    Quinn, Jeffrey J., Matthew G. Jones, Ross A. Okimoto, et al. “Single-Cell Lineages Reveal the Rates, Routes, and Drivers of Metastasis in Cancer Xenografts.” Science 371, no. 6532 (2021): eabc1944. https://doi.org/10.1126/science.abc1944.
 </details>
 
 - <a name="scite">[SCITE](https://github.com/cbg-ethz/SCITE)</a> - a stochastic search algorithm to identify the evolutionary history of a tumor from mutation patterns in scRNA-seq data. MCMC to compute the maximum-likelihood mutation history. Accounts for noise and dropouts. Input - Boolean mutation matrix, output - maximum-likelihood-inferred mutation tree. Compared with Kim & Simon approach, BitPhylogeny. <details>
@@ -1285,6 +1688,11 @@ T/B cell receptor sequencing analysis notes by Ming Tang. Also, [23 tools to wor
     Jin, Suoqin, Maksim V. Plikus, and Qing Nie. “CellChat for Systematic Analysis of Cell–Cell Communication from Single-Cell Transcriptomics.” Nature Protocols 20, no. 1 (2025): 180–219. https://doi.org/10.1038/s41596-024-01045-4.
 </details>
 
+- <a name="scriabin">[Scriabin](https://github.com/BlishLab/scriabin)</a> (single-cell resolved interaction analysis through binning) - scRNA-seq cell-cell communication analysis. Combines ligand-receptor interaction databases, anchor-based dataset integration, gene network analysis. Each cell is considered as "sender" and "receiver". Cell-cell interaction matrix - the geometric mean of expression of each ligand-receptor pair by each pair of cells. Three separate workflows depending on dataset size. <details>
+    <summary>Paper</summary>
+    Wilk, Aaron J., Alex K. Shalek, Susan Holmes, and Catherine A. Blish. “Comparative Analysis of Cell–Cell Communication at Single-Cell Resolution.” Nature Biotechnology 42, no. 3 (2024): 470–83. https://doi.org/10.1038/s41587-023-01782-z.
+</details>
+
 - <a name="liana">[LIANA](https://github.com/saezlab/liana)</a> - LIgand-receptor ANalysis frAmework for cell-cell communication analysis of scRNA-seq clusters. Comparing 16 resources and 7 methods (Table 1: [CellChat](#cellchat), [CellPhoneDB](#cellphonedb), [Connectome](#connectome), Crosstalk scores, logFC mean, NATMI, SingleCellSignalR, Consensus). Decoupling methods and resources, allowing for combination of any of them. [Website](https://saezlab.github.io/liana/index.html) with several tutorials. R package. <details>
     <summary>Paper</summary>
     Dimitrov, Daniel, Dénes Türei, Martin Garrido-Rodriguez, Paul L. Burmedi, James S. Nagai, Charlotte Boys, Ricardo O. Ramirez Flores, et al. “Comparison of Methods and Resources for Cell-Cell Communication Inference from Single-Cell RNA-Seq Data.” Nature Communications 13, no. 1 (June 9, 2022): 3224. https://doi.org/10.1038/s41467-022-30755-0.
@@ -1317,6 +1725,11 @@ T/B cell receptor sequencing analysis notes by Ming Tang. Also, [23 tools to wor
     Li, Wei Vivian, and Jingyi Jessica Li. “A Statistical Simulator scDesign for Rational scRNA-Seq Experimental Design.” Bioinformatics 35, no. 14 (2019): i41–i50. https://doi.org/10.1093/bioinformatics/btz321.
 </details>
 
+- <a name="cancerinsilico">[CancerInSilico](http://bioconductor.org/packages/CancerInSilico/)</a> - simulation of time course bulk and scRNA-seq data with known ground truth for benchmarking. Couples mathematical cell-based models of cellular growth (off-lattice Drasdo-Höhme model, cell types with different cell cycle lengths) with user-defined pathway activity driving gene expression. Platform-specific error models: normal (microarray), negative binomial (bulk RNA-seq), error and dropout models from [Splatter](#splatter) (scRNA-seq). Example: sensitivity of ICA to overlapping pathways. R/Bioconductor package with C++ backend. <details>
+    <summary>Paper</summary>
+    Sherman, Thomas D., Luciane T. Kagohara, Raymon Cao, et al. “CancerInSilico: An R/Bioconductor Package for Combining Mathematical and Statistical Modeling to Simulate Time Course Bulk and Single Cell Gene Expression Data in Cancer.” PLOS Computational Biology 14, no. 4 (2019): e1006935. https://doi.org/10.1371/journal.pcbi.1006935.
+</details>
+
 - <a name="splatter">[Splatter](https://github.com/Oshlack/splatter)</a> - scRNA-seq simulator and pre-defined differential expression. 6 methods, description of each. Issues with scRNA-seq data - dropouts, zero inflation, proportion of zeros, batch effect. Negative binomial for simulation. No simulation is perfect. <details>
     <summary>Paper</summary>
     Zappia, Luke, Belinda Phipson, and Alicia Oshlack. “Splatter: Simulation of Single-Cell RNA Sequencing Data.” Genome Biology 18, no. 1 (2017): 174. https://doi.org/10.1186/s13059-017-1305-0.
@@ -1337,6 +1750,11 @@ T/B cell receptor sequencing analysis notes by Ming Tang. Also, [23 tools to wor
 - <a name="powsimr">[powsimR](https://github.com/bvieth/powsimR)</a> - an R package for simulating scRNA-seq datasets and assessing performance of differential analysis methods. Supports Poisson, Negative Binomial, and zero inflated NB, or estimates parameters from user-provided data. Simulates differential expression with pre-defined fold changes, estimates power, TPR, FDR, sample size, and for the user-provided dataset. <details>
     <summary>Paper</summary>
     Vieth, Beate, Christoph Ziegenhain, Swati Parekh, Wolfgang Enard, and Ines Hellmann. “powsimR: Power Analysis for Bulk and Single Cell RNA-Seq Experiments.” Bioinformatics 33, no. 21 (2017): 3486–88. https://doi.org/10.1093/bioinformatics/btx435.
+</details>
+
+- Power analysis of scRNA-seq using pre-defined concentrations of spike-in controls. Two metrics - sensitivity, accuracy. UMIs do not fully remove amplification bias. 1M reads per sample. Tools for UMI counting, [umis](https://github.com/vals/umis/). <details>
+    <summary>Paper</summary>
+    Svensson, Valentine, Kedar Nath Natarajan, Lam-Ha Ly, et al. “Power Analysis of Single-Cell RNA-Sequencing Experiments.” Nature Methods 14, no. 4 (2017): 381–87. https://doi.org/10.1038/nmeth.4220.
 </details>
 
 - <a name="how-many-cells">[How many cells](https://satijalab.org/howmanycells)</a> do we need to sample so that we see at least n cells of each type. By Satija's lab.
@@ -1378,6 +1796,16 @@ T/B cell receptor sequencing analysis notes by Ming Tang. Also, [23 tools to wor
 - <a name="scbert">[scBERT](https://github.com/TencentAILabHealthcare/scBERT)</a> - a pretrained deep neural network, single-cell bidirectional encoder representations from transformers model, for cell type annotation of scRNA-seq data. Gene embeddings are obtained from gene2vec (binned gene expression); such embeddings capture the co-expression similarity (analogous to semantic similarity). Performer to allow for over 16,000 gene inputs. Benchmarked against marker-based ([SCINA](#scina), [Garnett](#garnett), scSorter), correlation-based ([Seurat](#seurat), [SingleR](#singler), scmap_cell, scmap_cluster, Cell_ID), and machine learning methods (SciBet, scNym). Robust to class imbalance, performs well across cohorts and organs, discovers novel cell types. <details>
     <summary>Paper</summary>
     Yang, Fan, Wenchuan Wang, Fang Wang, Yuan Fang, Duyu Tang, Junzhou Huang, Hui Lu, and Jianhua Yao. “scBERT as a Large-Scale Pretrained Deep Language Model for Cell Type Annotation of Single-Cell RNA-Seq Data.” Nature Machine Intelligence 4, no. 10 (September 26, 2022): 852–66. https://doi.org/10.1038/s42256-022-00534-z.
+</details>
+
+- <a name="scdha">scDHA</a> - single-cell Decomposition using Hierarchical Autoencoder. Two modules: non-negative kernel autoencoder to remove insignificant genes/components, stacked Bayesian self-learning network (modified variational autoencoder) to project data into low-dimensional space. Clustering, dimensionality reduction and visualization, cell classification, pseudotime inference. Tested on 24 scRNA-seq datasets. Outperforms [SC3](#sc3), [Seurat](#seurat), [SINCERA](#sincera), [CIDR](#cidr), k-means (clustering), PCA, t-SNE, [UMAP](#umap) (visualization), XGBoost, Random Forest, Deep Learning, Gradient Boosted Machine (classification), [Monocle](#monocle) (pseudotime). Fast and scalable. <details>
+    <summary>Paper</summary>
+    Tran, Duc, Hung Nguyen, Bang Tran, Carlo La Vecchia, Hung N. Luu, and Tin Nguyen. “Fast and Precise Single-Cell Data Analysis Using a Hierarchical Autoencoder.” Nature Communications 12, no. 1 (2021): 1029. https://doi.org/10.1038/s41467-021-21312-2.
+</details>
+
+- <a name="dusc">[DUSC](https://github.com/KorkinLab/DUSC)</a> - deep unsupervised clustering of scRNA-seq data. Denoising autoencoder with the number of latent features estimated by PCA (components capturing 95% of variance), followed by expectation-maximization clustering. Tested on five mouse and human datasets (8,055 cells; embryos, sensory neurons, mouse cortex, melanoma). Outperforms (accuracy) K-means, EM, and PCA, ICA, t-SNE, [SIMLR](#simlr) feature learning, approaching supervised random forest in several cases. Python (Theano). <details>
+    <summary>Paper</summary>
+    Srinivasan, Suhas, Anastasia Leshchyk, Nathan T. Johnson, and Dmitry Korkin. “A Hybrid Deep Clustering Approach for Robust Cell Type Profiling Using Single-Cell RNA-Seq Data.” RNA 26, no. 10 (2020): 1303–19. https://doi.org/10.1261/rna.074427.119.
 </details>
 
 - <a name="saucie">[SAUCIE](https://github.com/KrishnaswamyLab/SAUCIE/)</a> - a regularized autoencoder for scRNA-seq data denoising, batch correction, low-dimensional representation and clustering. Three encoding layers (512, 256, 128 neurons), an embedding layer (two dimensional), three decoding layers. Information dimension (ID) regularization encourages binarizable activation of the neurons (helps clustering). A maximal mean discrepancy (MMD) to penalize differences between probability distributions of internal activations of samples (for batch correction across samples). Outperforms many clustering methods, scalable. <details>
@@ -1454,9 +1882,19 @@ T/B cell receptor sequencing analysis notes by Ming Tang. Also, [23 tools to wor
     Nonchev, Kalin, Glib Manaiev, Viktor H. Koelzer, and Gunnar Rätsch. “DeepSpot2Cell: Predicting Virtual Single-Cell Spatial Transcriptomics from H&E Images Using Spot-Level Supervision.” Preprint, bioRxiv, September 25, 2025. https://doi.org/10.1101/2025.09.23.678121.
 </details>
 
+- <a name="spatialmnn">[spatialMNN](https://github.com/Pixel-Dream/spatialMNN)</a> - mutual nearest neighbors algorithm to align multiple spatial transcriptomics samples, their kNN graphs. Compared with BASS, PRECAST, BayesSpace, [BANKSY](#banksy), SLAT, MENDER. Fast, memory-efficient. <details>
+    <summary>Paper</summary>
+    Zhou, Haowen, Pratibha Panwar, Boyi Guo, Caleb Hallinan, Shila Ghazanfar, and Stephanie C. Hicks. “Spatial Mutual Nearest Neighbors for Spatial Transcriptomics Data.” Bioinformatics 41, no. 8 (2025): btaf403. https://doi.org/10.1093/bioinformatics/btaf403.
+</details>
+
 - <a name="sthd">[STHD](https://github.com/yi-zhang/STHD)</a> (probabilistic cell typing of single Spots in whole Transcriptome spatial data with High Definition) - a machine learning method for probabilistic cell typing of single spots in whole-transcriptome high-resolution spatial transcriptomics data (10x VisiumHD). Directly models gene expression at single-spot level to infer cell type identities without cell segmentation or spot aggregation. Addresses sparsity by modeling count statistics, incorporating neighbor similarities, and leveraging reference single-cell RNA-seq data. Two-component loss function - optimizes log likelihood of spot gene counts (Poisson distribution) with the latent cell type variable (reference annotated scRNA-seq dataset required), and denoises sparsity using cross entropy loss based on neighborhood similarity in cell type probabilities. Outputs cell type probabilities and labels for each high-resolution spot. Outperforms six cell typing methods (the deconvolution-based cell typing tools [RCTD](https://github.com/dmcable/spacexr), [CARD](https://yma-lab.github.io/CARD/documentation/04_CARD_Example.html), [Cell2Location](https://cell2location.readthedocs.io/en/latest/notebooks/cell2location_tutorial.html), [Celloscope](https://github.com/szczurek-lab/Celloscope), [Stereoscope](https://github.com/almaan/stereoscope), and the unsupervised method [Banksy](https://github.com/prabhakarlab/Banksy_py/blob/main/slideseqv2_analysis.ipynb)) on simulated and public experimental data. Interactive [STHDviewer](https://yi-zhang-compbio-lab.github.io/STHDviewer_colon_cancer_hd/STHDviewer_crchd.html). <details>
     <summary>Paper</summary>
     Sun, Chuhanwen, and Yi Zhang. “STHD: Probabilistic Cell Typing of Single Spots in Whole Transcriptome Spatial Data with High Definition.” Genome Biology 26, no. 1 (2025): 213. https://doi.org/10.1186/s13059-025-03608-4.
+</details>
+
+- <a name="omiclip">OmiCLIP</a> - a transcriptomic-image dual-encoder foundation model for H&E images and transcriptomics (scRNA-seq, bulk and gene markers, Visium data). The ST-bank - training dataset of 2.2M paired images and transcriptomics across 32 organs. Projects data modalities into a shared embedding space. Loki platform with five modules (tissue alignment, annotation via bulk RNA sequencing or marker genes, cell-type decomposition, image-transcriptomics retrieval and spatial transcriptomics gene expression prediction from H&E images). Robust to image noise, sequencing depth. Benchmarked against 22 models (CLIP, CoCa, DeCLIP). [GitHub](https://github.com/GuangyuWangLab2021/Loki) and [Documentation](https://guangyuwanglab2021.github.io/Loki/) with links to data and Python notebooks. [Model](https://huggingface.co/WangGuangyuLab/Loki), needs access approval. <details>
+    <summary>Paper</summary>
+    Chen, Weiqing, Pengzhi Zhang, Tu N. Tran, et al. “A Visual–Omics Foundation Model to Bridge Histopathology with Spatial Transcriptomics.” Nature Methods 22, no. 7 (2025): 1568–82. https://doi.org/10.1038/s41592-025-02707-1.
 </details>
 
 - <a name="kodama">[KODAMA](https://github.com/tkcaccia/KODAMA)</a> algorithm for spatial transcriptomics. Dimensionality reduction considering spatial information (X, Y coordinates attached to gene expression matrix). Cross-validation of spatial label predictions and refinement over several iterations. SVM to refine spatial boundaries. Outperforms BASS, BayesSpace, [BANKSY](#banksy), PRECAST, Louvain, Leiden, Walktrap. Integrated with [Seurat](#seurat), [SpatialExperiment](#spatialexperiment), [Giotto](#giotto). Additional [GitHub](https://github.com/tkcaccia/KODAMAextra), [website](https://tkcaccia.github.io/KODAMA-Analysis/). <details>
@@ -1472,6 +1910,11 @@ T/B cell receptor sequencing analysis notes by Ming Tang. Also, [23 tools to wor
 - <a name="spatialdata">[SpatialData](https://github.com/scverse/spatialdata-notebooks)</a> - a community standards-based framework to store, process and annotate multi-platform spatial data. Handles larger-than-memory data and transformations, Zarr file format. Demo on multi-modal Xenium and Visium breast cancer study. Python implementation, integrates with other multi-omics ecosystems (Squidpy, [Scanpy](#scanpy), MONAI, scvi-tools). [Documentation](https://spatialdata.scverse.org/en/latest/index.html). <details>
     <summary>Paper</summary>
     Marconato, Luca, Giovanni Palla, Kevin A. Yamauchi, et al. “SpatialData: An Open and Universal Data Framework for Spatial Omics.” Nature Methods 22, no. 1 (2025): 58–62. https://doi.org/10.1038/s41592-024-02212-x.
+</details>
+
+- <a name="xenomake">[Xenomake](https://github.com/qianzhulab/Xenomake)</a> - Snakemake pipeline for processing and sorting xenograft reads from spatial transcriptomics (10x Visium). Paired-end FASTQ input; spatial barcode/UMI tagging, separate STAR alignment to host (mouse) and graft (human) genomes, Xengsort k-mer classification of reads aligned to both, rescue of ambiguous reads by alignment location. Outputs host and graft spot-by-gene matrices. Tested on triple-negative breast cancer and medulloblastoma PDX data. Compared with [Space Ranger](#space-ranger) (integrated human-mouse genome), assigns more reads per gene, detects more genes per spot, with higher cell type specificity of stromal genes. [TNBC PDX data](https://zenodo.org/record/8313189). <details>
+    <summary>Paper</summary>
+    Strope, Benjamin S., Katherine E. Pendleton, William Z. Bowie, Gloria V. Echeverria, and Qian Zhu. “Xenomake: A Pipeline for Processing and Sorting Xenograft Reads from Spatial Transcriptomic Experiments.” Bioinformatics 40, no. 11 (2024): btae608. https://doi.org/10.1093/bioinformatics/btae608.
 </details>
 
 - <a name="sopa">[Sopa](https://github.com/gustaveroussy/sopa)</a> - a technology-invariant, memory-efficient pipeline with a unified visualizer for all image-based spatial omics. Includes segmentation, multi-level annotation, spatial statistics, niche geometry analysis. [SpatialData](#spatialdata) object structure. Output compatible with the Xenium Explorer. Benchmarked on two spatial transcriptomics (MERSCOPE, Xenium) and two multiplex imaging technologies (PhenoCycler, MACSima). Implemented as a Snakemake pipeline, CLI, Python API. <details>
@@ -1565,11 +2008,26 @@ and Spatial Yardstick) - highly scalable spatial transcriptomics analysis tool t
     Dries, Ruben, Qian Zhu, Rui Dong, et al. “Giotto: A Toolbox for Integrative Analysis and Visualization of Spatial Expression Data.” Genome Biology 22, no. 1 (2021): 78. https://doi.org/10.1186/s13059-021-02286-2.
 </details>
 
+- <a name="clustermap">ClusterMap</a> - clustering of single-cell spatial gene expression data. Multidimensional (neighborhood gene composition) coordinates, considering gene expression profiles in a circular window over each RNA spot, integrated with physical coordinates. Density Peak Clustering (DPC) as the core method. Applied to the mouse primary cortex [STARmap](#starmap) dataset. Better outlines cell/tissue boundaries, morphology. <details>
+    <summary>Paper</summary>
+    He, Yichun, Xin Tang, Jiahao Huang, et al. “ClusterMap for Multi-Scale Clustering Analysis of Spatial Gene Expression.” Nature Communications 12, no. 1 (2021): 5909. https://doi.org/10.1038/s41467-021-26044-x.
+</details>
+
+- Review of methods for integrating scRNA-seq with spatial transcriptomics. Technology (high-plex RNA imaging, spatial barcoding), spatial transcriptomics experimental focuses (tissue homeostasis, development, microenvironment), example studies. Table 3 - spatial integration strategies (deconvolution, mapping, ligand-receptor analysis), tools and their output. <details>
+    <summary>Paper</summary>
+    Longo, Sophia K., Margaret G. Guo, Andrew L. Ji, and Paul A. Khavari. “Integrating Single-Cell and Spatial Transcriptomics to Elucidate Intercellular Tissue Dynamics.” Nature Reviews Genetics 22, no. 10 (2021): 627–44. https://doi.org/10.1038/s41576-021-00370-8.
+</details>
+
 - <a name="novosparc">[NovoSpaRc](https://pypi.org/project/novosparc/)</a> Python package and protocol for reconstruction of spatial positioning of scRNA-seq data. Structural correspondence hypothesis (optimal transport), cells in physical proximity share similar expression profiles. Reference atlas is optional and improves the spatial reconstruction. Input: gene expression matrix and a target space (1D, 2D, or 3D coordinates of the physical space, defaults available). Reference atlas expression is optional. Calculates three cost matrices (cell-cell, location-location, reference atlas), outputs a transport matrix (probabilistic mapping of cells onto the target locations) and the inferred gene expression over the target space. Table 1 - comparison with [Seurat](#seurat), DistMap, Perler, Tangram, CSOmap. Application demo, Python code. [GitHub](https://github.com/rajewsky-lab/novosparc). <details>
     <summary>Paper</summary>
     Moriel, Noa, Enes Senel, Nir Friedman, Nikolaus Rajewsky, Nikos Karaiskos, and Mor Nitzan. “NovoSpaRc: Flexible Spatial Reconstruction of Single-Cell Gene Expression with Optimal Transport.” Nature Protocols 16, no. 9 (2021): 4177–200. https://doi.org/10.1038/s41596-021-00573-7.
 
     Nitzan, Mor, Nikos Karaiskos, Nir Friedman, and Nikolaus Rajewsky. “Gene Expression Cartography.” Nature 576, no. 7785 (2019): 132–37. https://doi.org/10.1038/s41586-019-1773-3.
+</details>
+
+- **GeoMx Whole Transcriptome Atlas (WTA)** - NanoString Digital Spatial Profiling technology for transcriptome-wide spatial profiling of FFPE tissues. In situ hybridization of photocleavable UMI-tagged probes against >18,000 genes, probe collection from user-defined or image-segmented regions, sequencing readout. [CountCorrect](https://github.com/BayraktarLab/CountCorrect) background correction (negative control probes, Poisson sampling noise, NMF). Integration with scRNA-seq ([cell2location](https://github.com/BayraktarLab/cell2location)-WTA model) to map cell types. Applied to the developing human neocortex (16 and 21 gestational weeks): spatial cell type mapping, enrichment of autism genes in deep cortical layers. <details>
+    <summary>Paper</summary>
+    Roberts, Kenny, Alexander Aivazidis, Vitalii Kleshchevnikov, et al. “Transcriptome-Wide Spatial RNA Profiling Maps the Cellular Architecture of the Developing Human Neocortex.” Preprint, bioRxiv, March 20, 2021. https://doi.org/10.1101/2021.03.20.436265.
 </details>
 
 - <a name="stutility">[STUtility](https://github.com/jbergenstrahle/STUtility)</a> - an R package for visualization and analysis of spatial transcriptomics data (10X Visium). Seurat-compatible. [Website](https://ludvigla.github.io/STUtility_web_site/index.html) with tutorials and walkthroughs. <details>
@@ -1580,6 +2038,11 @@ and Spatial Yardstick) - highly scalable spatial transcriptomics analysis tool t
 - <a name="stereoscope">[stereoscope](https://github.com/almaan/stereoscope)</a> - Spatial transcriptomics deconvolution using scRNA-seq data. New framework for proportion estimation of each cell type at every capture location. Uses negative binomial distribution for both spatial and scRNA-seq data, parameters estimation from data. Utilizes complete expression profiles instead of marker genes. Input: scRNA-seq matrix, annotations, spatial data matrix (paired data not required). Applied to [mouse brain](http://mousebrain.org/) and human developmental heart spatial data. Tested on synthetic data, modelled after experimental, outperforms [DWLS](https://github.com/dtsoucas/DWLS) and [deconSeq](https://github.com/rosedu1/deconvSeq). [Scripts and data for analyses](https://zenodo.org/record/3951884). Python implementation. <details>
     <summary>Paper</summary>
     Andersson, Alma, Joseph Bergenstråhle, Michaela Asp, Ludvig Bergenstråhle, Aleksandra Jurek, José Fernández Navarro, and Joakim Lundeberg. “Single-Cell and Spatial Transcriptomics Enables Probabilistic Inference of Cell Type Topography.” Communications Biology 3, no. 1 (December 2020): 565. https://doi.org/10.1038/s42003-020-01247-y.
+</details>
+
+- **CODEX** - DNA barcoding-based multiplexed imaging technique using multiplex tissue antigen staining (30 surface antigens). Single-cell architecture of mouse spleen, normal and autoimmune (lupus, MRL/lpr mice). Niche concept, neighbor cells interacting with index cells, interactions change in autoimmunity. [GitHub](https://github.com/nolanlab/CODEX), [Data on Mendeley](https://data.mendeley.com/datasets/zjnpwh8m5b/1) - expression of 30 surface antigens and connectivity graph. <details>
+    <summary>Paper</summary>
+    Goltsev, Yury, Nikolay Samusik, Julia Kennedy-Darling, et al. “Deep Profiling of Mouse Splenic Architecture with CODEX Multiplexed Imaging.” Cell 174, no. 4 (2018): 968-981.e15. https://doi.org/10.1016/j.cell.2018.07.010.
 </details>
 
 - <a name="seurat">[Seurat](http://satijalab.org/seurat/)</a> - single-cell RNA-seq for spatial cellular localization, using in situ RNA patterns as a reference. Impute landmark genes, relate them to the reference map. [Tutorial](https://satijalab.org/seurat/pbmc3k_tutorial.html), and [Dave Tang notes](https://davetang.org/muse/2017/08/01/getting-started-seurat/). <details>
@@ -1611,6 +2074,11 @@ and Spatial Yardstick) - highly scalable spatial transcriptomics analysis tool t
     Ziegenhain, Christoph, Beate Vieth, Swati Parekh, Björn Reinius, Amy Guillaumet-Adkins, Martha Smets, Heinrich Leonhardt, Holger Heyn, Ines Hellmann, and Wolfgang Enard. “Comparative Analysis of Single-Cell RNA Sequencing Methods.” Molecular Cell 65, no. 4 (February 16, 2017): 631-643.e4. https://doi.org/10.1016/j.molcel.2017.01.023.
 </details>
 
+- Comparison of scRNA-seq technologies from Parse Biosciences and 10x Genomics. Description of split-pool and droplet technologies. Shifted-CLR normalization for Parse. Tested on paired PBMC samples. Parse captures more nuclear content (loses cytoplasmic content), has GC bias. Inter-platform variance exceeds biological variance. Ribosomal protein-coding RNA is depleted in Parse relative to 10x. 10x libraries are of higher quality by several measures, regardless of priming strategy. Transcriptome mapping rate is substantially lower for Parse, a larger fraction of Parse reads originate from intronic sequence. Parse exhibits RNA contamination of magnitude comparable to 10x. [GitHub](https://github.com/mcaskey6/10XvParse). <details>
+    <summary>Paper</summary>
+    Caskey, Maya, and Ingileif Hallgrimsdottir. “A Unified Comparison of 10X Genomics and Parse Biosciences scRNA-Seq Technologies.” Preprint, bioRxiv, October 11, 2026. https://doi.org/10.64898/2026.10.09.758116.
+</details>
+
 - **snmCAT-seq** - single-nucleus methylcytosine, chromatin accessibility, and transcriptome sequencing.
 Table 1 - other multi-omics technologies. [Protocol](https://www.protocols.io/view/snmcat-v1-n92ld914xg5b/v1). Applied to human brain cortical cell types, 4,358 cells. Diverse correlation between mCH and gene expression (3 types), best for cell type specific expression. Pathway analysis using [SynGO](https://www.syngoportal.org/). Correlation of TF binding with hyper and hypomethylated regions is also diverse. Identification of open chromatin regions from methylation using [gNOMePeaks](https://github.com/karl616/gNOMePeaks). snATAC-seq data processing with [SnapATAC](https://github.com/r3fang/SnapATAC). Excellent Methods for multi-modal data integration/fusion, concatenation of informative PCs from individual modality PCA, then [UMAP](#umap). Non-CG methylation best distinguishes cell types, followed by CG methylation, RNA abundance. Detailed strategies for clustering and manifold learning (consensus clustering on concatenated PCs, evaluating clustering reproducibility and removing outliers, resolution choice). Integration with snRNA-seq using a mutual nearest neighbor approach. Clustering with cross-validation, clustering DNA methylation at different resolution, testing how well it is supported by transcriptomics, 20-50 clusters most optimal. Co-embedding details, intuition, Cross-modality k-partner graph in the shared low dimensional space, distance calculations. Over- and undersplitting scores, [analysis](https://github.com/FangmingXie/mctseq_over_under_splitting/blob/master/over-under-splitting-analysis.ipynb). New data fusion method [SingleCellFusion](https://github.com/mukamel-lab/SingleCellFusion), for multi-omics integration (DNA methylation, ATAC-seq, RNA-seq data). Four steps: preprocessing, within-modality smoothing, cross-modality imputation, clustering and visualization. Outperforms [Scanorama](#scanorama), Harmony, [LIGER](#liger), comparable with [Seurat](#seurat). <details>
     <summary>Paper</summary>
@@ -1627,6 +2095,26 @@ Table 1 - other multi-omics technologies. [Protocol](https://www.protocols.io/vi
     Ma, Sai, Bing Zhang, Lindsay M. LaFave, Andrew S. Earl, Zachary Chiang, Yan Hu, Jiarui Ding, et al. “Chromatin Potential Identified by Shared Single-Cell Profiling of RNA and Chromatin.” Cell 183, no. 4 (November 2020): 1103-1116.e20. https://doi.org/10.1016/j.cell.2020.09.056.
 </details>
 
+- Comparison of scRNA-seq technologies (Smart-seq2, CEL-seq2, 10X Chromium, Drop-seq, Seq-Well, inDrops, sci-RNA-seq). Many assessment metrics described. 10X data perform best. [scumi](https://bitbucket.org/jerry00/scumi-dev/src/master/) Python package for uniform scRNA-seq data processing irrespective of technology. <details>
+    <summary>Paper</summary>
+    Ding, Jiarui, Xian Adiconis, Sean K. Simmons, et al. “Systematic Comparison of Single-Cell and Single-Nucleus RNA-Sequencing Methods.” Nature Biotechnology 38, no. 6 (2020): 737–46. https://doi.org/10.1038/s41587-020-0465-8.
+</details>
+
+- Comparative analysis of scRNA-seq on BGISEQ-500 and Illumina HiSeq platforms. Overview of BGISEQ-500 technology, combinatorial probe-anchor synthesis. Assessment of sensitivity (the minimum number of spike-ins detected per single cell) and accuracy (correlation between the estimated abundances of input spike-ins and the detected ones). Highly comparable performance, but BGISEQ-500 is cheaper. Dataset: mouse embryonic stem cells (mESCs) and human K562 cells, RNA spike-ins (ERCCs, SIRVs), single- and paired-end reads (50 and 100bp), SMARTer and Smart-seq2 protocols - available on ArrayExpress, BioProject, SRA. <details>
+    <summary>Paper</summary>
+    Natarajan, Kedar Nath, Zhichao Miao, Miaomiao Jiang, et al. “Comparative Analysis of Sequencing Technologies for Single-Cell Transcriptomics.” Genome Biology 20, no. 1 (2019): 70. https://doi.org/10.1186/s13059-019-1676-5.
+</details>
+
+- Review of scRNA-seq experimental design, from experimental to bioinformatics steps. Cell isolation (FACS, microfluidics, droplet-based), mRNA capture, RT and amplification (poly-A tails, template switching, IVT), quantitative standards (spike-ins, UMIs), transcript quantification, normalization, batch effect removal, visualization. <details>
+    <summary>Paper</summary>
+    Dal Molin, Alessandra, and Barbara Di Camillo. “How to Design a Single-Cell RNA-Sequencing Experiment: Pitfalls, Challenges and Perspectives.” Briefings in Bioinformatics 20, no. 4 (2019): 1384–94. https://doi.org/10.1093/bib/bby007.
+</details>
+
+- Review (tutorial) of the experimental design of scRNA-seq studies. Four phases: sample preparation, sequencing, data processing, data analysis. Tissue-specific dissociation enzymes, sample preservation (cryopreservation, methanol fixation, nuclei), required cell numbers, doublets, capture efficiency, costs. Compares microtiter-plate-based (Smart-seq2, CEL-seq2, etc.), microfluidic (integrated fluidic circuits, nanowells, droplets), and split-pool barcoding (SPLiT-seq, sci-RNA-seq) methods (Table 3). Overview of alignment, quantification, normalization, batch correction, imputation, clustering, DE, and trajectory tools. <details>
+    <summary>Paper</summary>
+    Lafzi, Atefeh, Catia Moutinho, Simone Picelli, and Holger Heyn. “Tutorial: Guidelines for the Experimental Design of Single-Cell RNA Sequencing Studies.” Nature Protocols 13, no. 12 (2018): 2742–57. https://doi.org/10.1038/s41596-018-0073-y.
+</details>
+
 - <a name="sci-car">[Sci-CAR, single-cell RNA- and ATAC-seq](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117089)</a>. Two experiments: 1) Lung adenocarcinoma A549 cells, dexamethasone treatment over 3 timepoints. 2) Mixture of HEK293T (human) and NIH3T3 (mouse) cells. Differential gene expression, accessibility analysis, clustering. Linking distal open chromatin to genes, 44% map to nearest, 21% to the second nearest. Gene expression counts and ATAC-seq peaks, https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117089 <details>
     <summary>Paper</summary>
     Cao, Junyue, Darren A. Cusanovich, Vijay Ramani, et al. “Joint Profiling of Chromatin Accessibility and Gene Expression in Thousands of Single Cells.” Science 361, no. 6409 (2018): 1380–85. https://doi.org/10.1126/science.aau0730.
@@ -1637,6 +2125,16 @@ Table 1 - other multi-omics technologies. [Protocol](https://www.protocols.io/vi
     Luo, Chongyuan, Angeline Rivkin, Jingtian Zhou, Justin P. Sandoval, Laurie Kurihara, Jacinta Lucero, Rosa Castanon, et al. “Robust Single-Cell DNA Methylome Profiling with snmC-Seq2.” Nature Communications 9, no. 1 (December 2018): 3824. https://doi.org/10.1038/s41467-018-06355-2.
 </details>
 
+- Review of the development of scRNA-seq technologies, focused on the exponential increase in the number of cells profiled per study, from a few cells to hundreds of thousands in under a decade. Key advances: whole-transcriptome amplification (PCR, in vitro transcription), sample multiplexing and barcoding, integrated fluidic circuits, liquid-handling robotics, nanodroplets, picowells, in situ combinatorial barcoding (Figure 1). Limitations: large cell suspension volumes, tissue dissociation and storage, sequencing cost, loss of spatial context. <details>
+    <summary>Paper</summary>
+    Svensson, Valentine, Roser Vento-Tormo, and Sarah A. Teichmann. “Exponential Scaling of Single-Cell RNA-Seq in the Past Decade.” Nature Protocols 13, no. 4 (2018): 599–604. https://doi.org/10.1038/nprot.2017.149.
+</details>
+
+- **REAP-seq** (RNA expression and protein sequencing assay) - simultaneous quantification of proteins and transcripts in single cells. Antibodies conjugated to DNA barcodes (8-bp, poly(dA)), droplet microfluidics (10x Genomics). Up to 82 antibodies and >20,000 genes in one workflow. Protein measurements agree with flow cytometry (PBMCs), more sensitive than mRNA for several markers, can distinguish isoforms (CD45RA, CD45RO) missed by 3' sequencing. Applied to assess costimulatory effects of a CD27 agonist on CD8+ T cells and to characterize an unknown cell type. Data: [GSE100501](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100501), [code](https://github.com/kelvinxz/RS_aligner). <details>
+    <summary>Paper</summary>
+    Peterson, Vanessa M., Kelvin Xi Zhang, Namit Kumar, et al. “Multiplexed Quantification of Proteins and Transcripts in Single Cells.” Nature Biotechnology 35, no. 10 (2017): 936–39. https://doi.org/10.1038/nbt.3973.
+</details>
+
 - <a name="scirna-seq">[sciRNA-seq](http://atlas.gs.washington.edu/hub/)</a> - single-cell combinatorial indexing RNA-seq technology and sequencing of C. elegans, ~49,000 cells, 27 cell types. Data and R code. <details>
     <summary>Paper</summary>
     Cao, Junyue, Jonathan S. Packer, Vijay Ramani, et al. “Comprehensive Single-Cell Transcriptional Profiling of a Multicellular Organism.” Science 357, no. 6352 (2017): 661–67. https://doi.org/10.1126/science.aam8940.
@@ -1645,6 +2143,21 @@ Table 1 - other multi-omics technologies. [Protocol](https://www.protocols.io/vi
 - **Drop-seq technology** - single cells encapsulated in lipid droplets with nanoparticles with cell- and UMI barcodes. Barcoding strategy, "split-and-pool" synthesis cycles to synthesize 12bp cell barcodes, then 8bp UMI synthesis (Figure 1). Majority of droplets are empty, doublets depend on initial cell concentration. Example on a mixture of 589 human HEK and 412 mouse 3T3 cells. Expression profiles from 49,300 retinal cells profiled using Drop-seq. 13,155 largest libraries, reduce dimensionality by PCA to 32 components (decided by permutation), tSNE for visualization. 39 clusters matched to known cell types. [GEO GSE63473](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63473). <details>
     <summary>Paper</summary>
     Macosko, Evan Z., Anindita Basu, Rahul Satija, et al. “Highly Parallel Genome-Wide Expression Profiling of Individual Cells Using Nanoliter Droplets.” Cell 161, no. 5 (2015): 1202–14. https://doi.org/10.1016/j.cell.2015.05.002.
+</details>
+
+- **inDrop** - droplet single-cell technology. Each drop hosts a hydrogel with photocleavable combinatorially barcoded primers (photo-cleavable spacer - T7 RNAP promoter - sequencing adaptor - cell barcode - UMI - polyT). Tested on a 50/50% mixture of mouse ES and human K562 cells. Low barcoding error rate (4%), multiplet rate up to 10%, sensitivity (the likelihood of detecting an expressed gene) 7%. PCA distinguishes cell populations. <details>
+    <summary>Paper</summary>
+    Klein, Allon M., Linas Mazutis, Ilke Akartuna, et al. “Droplet Barcoding for Single-Cell Transcriptomics Applied to Embryonic Stem Cells.” Cell 161, no. 5 (2015): 1187–201. https://doi.org/10.1016/j.cell.2015.04.044.
+</details>
+
+- Review of single-cell DNA and RNA sequencing technologies and applications. Single-cell isolation methods for abundant and rare cells, with advantages and disadvantages (Table 1). Whole-genome (DOP-PCR, MDA, MALBAC) and whole-transcriptome (oligo dT-anchor, template switching) amplification methods (Figure 2). Technical errors of amplification (Table 2). Applications in cancer, microbiology, neurobiology, tissue mosaicism, germline transmission, embryogenesis, organogenesis, immunology, prenatal genetic diagnosis (Figure 3). Computational analysis challenges, alternatives to single-cell sequencing. <details>
+    <summary>Paper</summary>
+    Wang, Yong, and Nicholas E. Navin. “Advances and Applications of Single-Cell Sequencing Technologies.” Molecular Cell 58, no. 4 (2015): 598–609. https://doi.org/10.1016/j.molcel.2015.05.005.
+</details>
+
+- **Unique molecular identifiers (UMIs)** - quantitative scRNA-seq by counting molecules tagged with random sequences (5-bp) during reverse transcription. UMIs nearly eliminate amplification noise, provide an absolute expression scale. Microfluidic sample preparation (Fluidigm C1) and optimized reagents give a fivefold improvement in mRNA capture efficiency (48%, ERCC spike-ins). Mouse embryonic stem cells: most genes show noise close to the Poisson limit, 118 significantly noisy genes, coexpression reveals epiblast-like and pluripotent-like substates. Data: [GSE46980](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE46980). <details>
+    <summary>Paper</summary>
+    Islam, Saiful, Amit Zeisel, Simon Joost, et al. “Quantitative Single-Cell RNA-Seq with Unique Molecular Identifiers.” Nature Methods 11, no. 2 (2014): 163–66. https://doi.org/10.1038/nmeth.2772.
 </details>
 
 - [Collections of library structure and sequence of popular single cell genomic methods](https://teichlab.github.io/scg_lib_structs/) from Sarah Teichmann's group. [GitHub](https://github.com/Teichlab/scg_lib_structs)
@@ -1811,6 +2324,11 @@ Metadata, Cell Type Wheel, an interactive visualization tool. <details>
     The Tabula Sapiens Consortium. “The Tabula Sapiens: A Multiple-Organ, Single-Cell Transcriptomic Atlas of Humans.” Science 376, no. 6594 (2022): eabl4896. https://doi.org/10.1126/science.abl4896.
 </details>
 
+- Integrative scRNA-seq (SmartSeq2) and scATAC-seq analysis of human developmental hematopoiesis. Over 8,000 immunophenotypic blood cells from matched fetal liver and bone marrow (17-22 post-conception weeks). Differentiation trajectory, three oligopotent progenitor populations downstream of HSCs/MPPs. Gene regulatory networks ([SCENIC](#scenic)), TF motif accessibility (chromVAR), Seurat-based integration of the two modalities. HSCs/MPPs show extensive epigenetic, but not transcriptional, priming before lineage commitment. Refined sorting strategy (~90% HSC/MPP enrichment). [Code and analyzed data](https://gitlab.com/cvejic-group/integrative-scrna-scatac-humanfoetal#data), raw data E-MTAB-9067 (scRNA-seq), E-MTAB-9068 (scATAC-seq). <details>
+    <summary>Paper</summary>
+    Ranzoni, Anna Maria, Andrea Tangherloni, Ivan Berest, et al. “Integrative Single-Cell RNA-Seq and ATAC-Seq Analysis of Human Developmental Hematopoiesis.” Cell Stem Cell 28, no. 3 (2021): 472-487.e7. https://doi.org/10.1016/j.stem.2020.11.015.
+</details>
+
 - Normal lung scRNA-seq data, human and mouse. 58 cell populations, 41 known and 14 unknown. Unknown cell types are replicated in humans, absent in mice. 10X Genomics V2, CellRanger, [Seurat](#seurat). [Counts/UMI tables on Synapse](https://www.synapse.org/#!Synapse:syn21041850/wiki/600865), [online browser](https://hlca.ds.czbiohub.org/), [code and data GitHub repo](https://github.com/krasnowlab/HLCA). [Supplementary Table 1](https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2922-4/MediaObjects/41586_2020_2922_MOESM3_ESM.xlsx) - canonical gene markers of 45 lung cell types, [Supplementary Table 4](https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-020-2922-4/MediaObjects/41586_2020_2922_MOESM6_ESM.xlsx) - markers of all cell populations, for each cluster. <details>
     <summary>Paper</summary>
     Travaglini, Kyle J., Ahmad N. Nabhan, Lolita Penland, et al. “A Molecular Cell Atlas of the Human Lung from Single-Cell RNA Sequencing.” Nature 587, no. 7835 (2020): 619–25. https://doi.org/10.1038/s41586-020-2922-4.
@@ -1819,6 +2337,16 @@ Metadata, Cell Type Wheel, an interactive visualization tool. <details>
 - [Nine PBMC datasets](https://genome.med.nyu.edu/results/external/iCellR/data/) provided by the Broad institute to test batch effect, data in text and .rda formats. <details>
     <summary>Paper</summary>
     Khodadadi-Jamayran, Alireza, Joseph Pucella, Hua Zhou, et al. “iCellR: Combined Coverage Correction and Principal Component Alignment for Batch Alignment in Single-Cell Sequencing Analysis.” Preprint, bioRxiv, April 1, 2020. https://doi.org/10.1101/2020.03.31.019109.
+</details>
+
+- <a name="developmental-heart-atlas">[Developmental heart atlas](https://hdca-sweden.scilifelab.se/a-study-on-human-heart-development/)</a> - spatiotemporal gene expression and cell atlas of the human embryonic heart at 4.5-5, 6.5, and 9 post-conception weeks. Combines spatial transcriptomics (3,115 spots), scRNA-seq (10x Genomics, 3,717 cells, 15 clusters), and in situ sequencing (69-gene panel, probabilistic cell mapping with pciSeq). Spatial expression patterns are established early and maintained; differences between anatomical regions are larger than between time points. Identifies Myoz2-enriched cardiomyocytes. 2D and 3D web viewer. [GitHub](https://github.com/MickanAsp/Developmental_heart). Raw data: EGAS00001003996. <details>
+    <summary>Paper</summary>
+    Asp, Michaela, Stefania Giacomello, Ludvig Larsson, et al. “A Spatiotemporal Organ-Wide Gene Expression and Cell Atlas of the Developing Human Heart.” Cell 179, no. 7 (2019): 1647-1660.e19. https://doi.org/10.1016/j.cell.2019.11.025.
+</details>
+
+- Pediatric Cell Atlas concept paper, to be part of the Human Cell Atlas. Description of pilot organ systems, analysis strategy. [Call for participation](https://www.humancellatlas.org/pca/), [Data](https://toppcell.cchmc.org/). <details>
+    <summary>Paper</summary>
+    Taylor, Deanne M., Bruce J. Aronow, Kai Tan, et al. “The Pediatric Cell Atlas: Defining the Growth Phase of Human Development at Single-Cell Resolution.” Developmental Cell 49, no. 1 (2019): 10–29. https://doi.org/10.1016/j.devcel.2019.03.001.
 </details>
 
 - [14,039 human PBMCs](https://www.nature.com/articles/nbt.4096#supplementary-information) from eight patients split into two groups: one stimulated with interferon-beta (IFN-β) and a culture-matched control. Eight clusters. [Data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583). <details>
@@ -1897,6 +2425,11 @@ Metadata, Cell Type Wheel, an interactive visualization tool. <details>
     Qian, Junbin, Siel Olbrecht, Bram Boeckx, et al. “A Pan-Cancer Blueprint of the Heterogeneous Tumor Microenvironment Revealed by Single-Cell Profiling.” Cell Research 30, no. 9 (2020): 745–62. https://doi.org/10.1038/s41422-020-0355-0.
 </details>
 
+- Review of tumor functional heterogeneity studied with scRNA-seq. Evolution of scRNA-seq protocols. Transcriptional diversity of tumor cells (molecular subtypes, cancer stem cells, treatment-resistant populations), tumor microenvironment (cancer-associated fibroblasts, infiltrating immune cells), circulating tumor cells, with references to studies. Limitations: tissue dissociation, need for viable fresh cells, serial sampling; cell fixation and single-nucleus sequencing as alternatives. <details>
+    <summary>Paper</summary>
+    González-Silva, Laura, Laura Quevedo, and Ignacio Varela. “Tumor Functional Heterogeneity Unraveled by scRNA-Seq Technologies.” Trends in Cancer 6, no. 1 (2020): 13–19. https://doi.org/10.1016/j.trecan.2019.11.010.
+</details>
+
 - scRNA-seq of breast cancer, four women, human mammary epithelial cells. Marker-free algorithm ([LandSCENT](https://github.com/ChenWeiyan/LandSCENT)) that identifies stem-like bipotent state, characterized by YBX1 and ENO1, two modulators of breast cancer risk. [Source data 6B](https://www.nature.com/articles/s42003-019-0554-8#Sec22) - 12- and 72 gene signature of bipotent state, basal-like. [GEO GSE113197](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE113197) - scRNA-seq data, annotated. <details>
     <summary>Paper</summary>
     Chen, Weiyan, Samuel J. Morabito, Kai Kessenbrock, Tariq Enver, Kerstin B. Meyer, and Andrew E. Teschendorff. “Single-Cell Landscape in Mammary Epithelium Reveals Bipotent-Like Cells Associated with Breast Cancer Risk and Outcome.” Communications Biology 2, no. 1 (2019): 306. https://doi.org/10.1038/s42003-019-0554-8.
@@ -1905,6 +2438,16 @@ Metadata, Cell Type Wheel, an interactive visualization tool. <details>
 - scRNA-seq of immune cells in BRCA - continuous activation of T cells, no macrophage polarization. inDrop and 10X platforms. 47,016 CD45+ cells from 8 primary breast carcinomas. 83 clusters, tested by cross-validation. [GEO GSE114727](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE114727), [GEO GSE114725](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE114725), [GEO GSE114724](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE114724). <details>
     <summary>Paper</summary>
     Azizi, Elham, Ambrose J. Carr, George Plitas, et al. “Single-Cell Map of Diverse Immune Phenotypes in the Breast Tumor Microenvironment.” Cell 174, no. 5 (2018): 1293-1308.e36. https://doi.org/10.1016/j.cell.2018.05.060.
+</details>
+
+- Drug screening in TNBC xenografts. scRNA-seq to identify a subpopulation sensitive to EGFR inhibitor. [Monocle](#monocle) to reconstruct pseudotime. Methods for exome sequencing, 10X single-cell preparation and analysis. <details>
+    <summary>Paper</summary>
+    Savage, Paul, Alexis Blanchet-Cohen, Timothée Revil, et al. “A Targetable EGFR-Dependent Tumor-Initiating Program in Breast Cancer.” Cell Reports 21, no. 5 (2017): 1140–49. https://doi.org/10.1016/j.celrep.2017.10.015.
+</details>
+
+- <a name="tumor-immune-cell-atlas">[Tumor Immune Cell Atlas](https://github.com/Single-Cell-Genomics-Group-CNAG-CRG/Tumor-Immune-Cell-Atlas)</a> - pan-cancer scRNA-seq atlas of tumor-infiltrating immune cells (>500,000 cells collected, 317,111 immune cells, 217 patients, 13 cancer types), integrated by canonical correlation analysis into 25 cell types/states. Patient stratification into six clusters by immune cell composition (random forest classifier). Reference for annotating external human and mouse scRNA-seq data. SPOTlight (NMF-based deconvolution) maps atlas cell types onto spatial transcriptomics tumor sections. [Count matrix](https://zenodo.org/record/4036020). <details>
+    <summary>Paper</summary>
+    Nieto, Paula, Marc Elosua-Bayes, Juan L. Trincado, et al. “A Single-Cell Tumor Immune Atlas for Precision Oncology.” Genome Research 31, no. 10 (2021): 1913–26. https://doi.org/10.1101/gr.273300.120.
 </details>
 
 ### Mouse
@@ -1989,6 +2532,11 @@ Metadata, Cell Type Wheel, an interactive visualization tool. <details>
     Buettner, Florian, Kedar N. Natarajan, F. Paolo Casale, et al. “Computational Analysis of Cell-to-Cell Heterogeneity in Single-Cell RNA-Sequencing Data Reveals Hidden Subpopulations of Cells.” Nature Biotechnology 33, no. 2 (2015): 155–60. https://doi.org/10.1038/nbt.3102.
     </details>
 
+- Allele-specific expression in single cells of mouse preimplantation embryos (CAST/EiJ x C57BL/6J F1, 269 cells, oocyte to blastocyst, Smart-seq/Smart-seq2). Strain-specific SNPs to assign reads to parental alleles, split-cell experiments to model technical RNA losses. Abundant (12-24%) random, dynamic monoallelic expression of autosomal genes, independent transcription of the two alleles, also seen in mature liver cells and fibroblasts. De novo paternal X chromosome inactivation. Data: GSE45719. <details>
+    <summary>Paper</summary>
+    Deng, Qiaolin, Daniel Ramsköld, Björn Reinius, and Rickard Sandberg. “Single-Cell RNA-Seq Reveals Dynamic, Random Monoallelic Gene Expression in Mammalian Cells.” Science 343, no. 6167 (2014): 193–96. https://doi.org/10.1126/science.1245316.
+</details>
+
 - [10X Genomics, The 1 million neuron data set from E18 mice](https://support.10xgenomics.com/single-cell-gene-expression/datasets). R packages for its analyses: 
     - [TENxGenomics](https://github.com/mtmorgan/TENxGenomics) - https://github.com/mtmorgan/TENxGenomics
     - [TENxBrainAnalysis](https://github.com/Bioconductor/TENxBrainAnalysis) - https://github.com/Bioconductor/TENxBrainAnalysis
@@ -2060,6 +2608,11 @@ Metadata, Cell Type Wheel, an interactive visualization tool. <details>
 - [Drop-seq scRNA-seq data of 690,000 cells from 9 regions of adult mouse brain](http://dropviz.org/). Independent Component Analysis (ICA). ICs grouped into 565 transcriptionally distinct clusters (323 neuronal) corresponding to biological signals using network-based clustering. [DropViz](http://dropviz.org/) visualization, data download in CSV, RData, with annotations. <details>
     <summary>Paper</summary>
     Saunders, Arpiar, Evan Z. Macosko, Alec Wysoker, et al. “Molecular Diversity and Specializations Among the Cells of the Adult Mouse Brain.” Cell 174, no. 4 (2018): 1015-1030.e16. https://doi.org/10.1016/j.cell.2018.07.028.
+</details>
+
+- <a name="mouse-brain-atlas">[Mouse Brain Atlas](http://mousebrain.org)</a> - scRNA-seq (10x Chromium) census of the adolescent mouse nervous system. 19 regions of the central and peripheral nervous system, 509,876 cells, 265 clusters represented by 160,796 high-quality transcriptomes. Hierarchical data-driven taxonomy of cell types, spatial mapping (Allen Mouse Brain Atlas, RNAscope). Neurons are most diverse, grouped by developmental anatomical units, neurotransmitters, neuropeptides. Seven regionally restricted astrocyte types. Companion wiki with per-cell type reports, Loom files. Analysis pipeline [cytograph](https://github.com/linnarsson-lab/cytograph), [code](https://github.com/linnarsson-lab/adolescent-mouse). Raw data: [SRP135960](https://www.ncbi.nlm.nih.gov/sra/SRP135960). <details>
+    <summary>Paper</summary>
+    Zeisel, Amit, Hannah Hochgerner, Peter Lönnerberg, et al. “Molecular Architecture of the Mouse Nervous System.” Cell 174, no. 4 (2018): 999-1014.e22. https://doi.org/10.1016/j.cell.2018.06.021.
 </details>
 
 - Cell-type specificity of schizophrenia SNPs judged by enrichment in expressed genes. scRNA-seq custom data collection. Difference between schizophrenia and neurological disorders.
